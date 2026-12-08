@@ -71,7 +71,13 @@ export default function Contact() {
         clearTimer.current = setTimeout(() => setStatus({ kind: 'idle' }), 6000);
       } else {
         setErrors(result.fieldErrors ?? {});
-        setStatus({ kind: 'error', message: result.error || 'The message could not be sent.' });
+        // The server's error text can carry mail-server details, so it is never shown to visitors.
+        setStatus({
+          kind: 'error',
+          message: result.fieldErrors
+            ? 'Please fix the highlighted fields.'
+            : 'The message could not be sent. Please try again later or email me directly.',
+        });
       }
     } catch {
       setStatus({ kind: 'error', message: 'Network error. Please try again in a moment.' });
