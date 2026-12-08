@@ -10,14 +10,13 @@
     "heartbeat": "bash git-heartbeat.sh",
     "setup-smtp": "bash setup-smtp.sh",
     "test-smtp": "node test-smtp.js",
-    "update-smtp": "bash update-smtp-password.sh"
+    "update-smtp": "bash update-smtp-password.sh",
+    "test": "vitest run",
+    "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "daisyui": "^5.4.7",
     "dotenv": "^17.4.2",
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.23",
+    "lucide-react": "^1.88.0",
     "next": "^16.1.6",
     "nodemailer": "^7.0.11",
     "react": "19.2.0",
@@ -26,14 +25,16 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.17",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/nodemailer": "^7.0.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.0.1",
+    "sharp": "0.34.5",
     "tailwindcss": "^4.1.17",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
   },
   "browserslist": "> 1%"
 }

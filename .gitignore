@@ -43,3 +43,5 @@ next-env.d.ts
 # Gemini
 GEMINI.md
 /GEMINI.md
+# browser automation logs
+.playwright-mcp/

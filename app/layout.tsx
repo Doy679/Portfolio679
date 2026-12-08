@@ -1,43 +1,47 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Montserrat, Poppins } from 'next/font/google'
+import { JetBrains_Mono, Kanit } from 'next/font/google'
+import { PROFILE } from './data/profile'
+import { THEME_SCRIPT } from './lib/theme'
 import './globals.css'
-import CustomCursor from './components/CustomCursor';
-import IntroLoader from './components/IntroLoader';
-import ScrollProgress from './components/ScrollProgress';
 
-const inter = Inter({ subsets: ['latin'] })
-const montserrat = Montserrat({ 
+const TITLE = `${PROFILE.name} | ${PROFILE.role}`
+const DESCRIPTION = `${PROFILE.role} based in ${PROFILE.city}, Philippines. ${PROFILE.tagline}`
+
+const kanit = Kanit({
   subsets: ['latin'],
-  variable: '--font-montserrat',
-  weight: ['400', '500', '600', '700', '800', '900']
+  variable: '--font-kanit',
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  display: 'swap',
 })
-const poppins = Poppins({
+
+const mono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-poppins',
-  weight: ['400', '500', '600', '700']
+  variable: '--font-jetbrains',
+  weight: ['400', '500'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rgonzales.netlify.app/'),
   title: {
-    default: 'Rondether Gonzales | Junior Frontend Developer',
+    default: TITLE,
     template: '%s | Rondether Gonzales'
   },
-  description: 'Aspiring Junior Frontend Developer specializing in React, Next.js, and high-performance web animations. Explore my portfolio of digital solutions.',
+  description: DESCRIPTION,
   icons: {
     icon: '/Favicon.jpeg',
     shortcut: '/favicon.ico',
     apple: '/Favicon.jpeg',
   },
-  keywords: ['Frontend Developer', 'React Developer', 'Web Development', 'Next.js', 'GSAP Animations', 'Portfolio'],
+  keywords: ['Frontend Developer', 'IT Web Systems', 'React Developer', 'Next.js', 'Web Development', 'Cebu', 'Portfolio'],
   authors: [{ name: 'Rondether Gonzales' }],
   creator: 'Rondether Gonzales',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://rgonzales.netlify.app/',
-    title: 'Rondether Gonzales | Junior Frontend Developer',
-    description: 'Explore high-performance digital experiences and web solutions.',
+    title: TITLE,
+    description: DESCRIPTION,
     siteName: 'Rondether Gonzales Portfolio',
     images: [
       {
@@ -50,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rondether Gonzales | Junior Frontend Developer',
-    description: 'Building the future of the web with React and Next.js.',
+    title: TITLE,
+    description: DESCRIPTION,
     images: ['/og-image.jpg'],
   },
   robots: {
@@ -72,19 +76,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-theme="dark" className="scroll-smooth">
+    // The script sets data-theme on <html> before React loads, hence suppressHydrationWarning.
+    <html lang="en" className={`${kanit.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${inter.className} ${montserrat.variable} ${poppins.variable} font-sans antialiased w-full relative bg-base-100 transition-colors duration-500 text-base-content`}>
-        <IntroLoader />
-        <CustomCursor />
-        <ScrollProgress />
-        <div className="flex flex-col min-h-screen w-full relative">
-          {children}
-        </div>
-      </body>
+      <body className={`${kanit.className} antialiased`}>{children}</body>
     </html>
   )
 }

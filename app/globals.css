@@ -1,457 +1,531 @@
 @import "tailwindcss";
-@plugin "daisyui";
 
-[data-theme="dark"] {
-  --color-base-100: #1d232a;
-  background-color: #1d232a;
+/* Colours are named by what they are for, and each has a dark and a light
+   value. Dark is the default; app/lib/palette.test.ts checks the contrast of
+   both sets, so change them there-and-here together.
+     ink   the page                  mist  main text
+     soft  secondary text            dim   labels and captions
+     ghost large faded text, input borders (3:1 on the page)
+     edge  stronger hairlines        line  hairlines
+     hi    hover fill of a solid button
+     bad / good  form messages */
+@theme static {
+  --font-sans: var(--font-kanit), 'Kanit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --color-ink: #0C0C0C;
+  --color-mist: #D7E2EA;
+  --color-soft: #AAB4BB;
+  --color-dim: #8A949B;
+  --color-ghost: #5F666B;
+  --color-edge: #3A3E41;
+  --color-line: #202224;
+  --color-hi: #FFFFFF;
+  --color-bad: #FF8A8A;
+  --color-good: #9BE7B4;
 }
 
-.glass-card {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.018)),
-    radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.1), transparent 34%),
-    color-mix(in oklch, var(--color-base-100), transparent 28%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  transform: translateZ(0);
-  will-change: transform, backdrop-filter;
-  backface-visibility: hidden;
+:root {
+  color-scheme: dark;
+  /* The portrait's studio backdrop and the light that crosses it. */
+  --studio-top: #141516;
+  --studio-bottom: #0c0c0c;
+  --studio-light: rgba(215, 226, 234, 0.16);
+  --sweep: rgba(215, 226, 234, 0.1);
+  --shot-brightness: 0.9;
 }
 
-/* Theme-specific glass refinements */
-html[data-theme="light"] .glass-card {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.72)),
-    radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.1), transparent 34%);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(79, 70, 229, 0.13);
-  box-shadow:
-    0 24px 64px rgba(15, 23, 42, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #F5F6F8;
+  --color-mist: #14181C;
+  --color-soft: #3E464D;
+  --color-dim: #59616A;
+  --color-ghost: #7C838A;
+  --color-edge: #AEB4BB;
+  --color-line: #D3D7DC;
+  --color-hi: #000000;
+  --color-bad: #B42318;
+  --color-good: #146C43;
+  /* A mid-grey paper backdrop, not a near-white one: the photo's soft, shadowed
+     edges (one ear especially) sit quietly against it instead of standing out. */
+  --studio-top: #DEE2E7;
+  --studio-bottom: #C2C8CF;
+  --studio-light: rgba(255, 255, 255, 0.8);
+  --sweep: rgba(255, 255, 255, 0.55);
+  --shot-brightness: 1;
 }
 
-html[data-theme="dark"] .glass-card {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.018)),
-    radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.1), transparent 34%),
-    color-mix(in oklch, var(--color-base-100), transparent 18%);
-}
+/* Tailwind's base layer already applies the reset (border-box, zero margin and
+   padding). Repeating it here, outside a layer, would override every spacing
+   utility, so it is deliberately not restated. */
 
-/* Backlight glow behind the hero portrait: separates the dark-suited subject
-   from a dark background in dark mode; hidden in light mode (contrast is high). */
-.hero-rimlight {
-  opacity: 0;
-  transition: opacity 500ms ease;
-}
-html[data-theme="dark"] .hero-rimlight {
-  opacity: 1;
-}
-
-html, body {
-  width: 100%;
-  overflow-x: hidden;
-  position: relative;
-  margin: 0;
-  padding: 0;
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-mist);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-body {
   -webkit-text-size-adjust: 100%;
 }
 
+::selection {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+/* Below the large breakpoint a sticky top bar covers the first 3.5rem. */
 [id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 4.5rem;
 }
-
-#home {
-  scroll-margin-top: 0;
-}
-
 @media (min-width: 1024px) {
-  /* Cursor rules removed for custom cursor implementation */
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
 }
 
-/* Custom Scrollbar for a premium look */
-::-webkit-scrollbar {
-  width: 8px;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: hsl(var(--b1));
+:focus-visible {
+  outline: 2px solid var(--color-mist);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--p) / 0.3);
-  border-radius: 10px;
+/* Switching theme cross-fades the whole page (where the browser supports it). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--p) / 0.5);
+/* ---- Theme switch ------------------------------------------------------- */
+/* The active side is drawn from the attribute on <html>, so it is already
+   right when the page first paints, before any script has loaded. */
+.ed-theme-opt {
+  color: var(--color-dim);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.ed-theme-opt:hover {
+  color: var(--color-mist);
+}
+:root:not([data-theme='light']) .ed-theme-opt[data-opt='dark'],
+:root[data-theme='light'] .ed-theme-opt[data-opt='light'] {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+/* The top-bar button shows the theme it switches to. */
+:root:not([data-theme='light']) .ed-theme-icon[data-opt='dark'],
+:root[data-theme='light'] .ed-theme-icon[data-opt='light'] {
+  display: none;
 }
 
-/* Prevent zoom on input focus for mobile (especially iOS) */
-input, select, textarea {
-  font-size: 16px !important;
-}
-
-/* Maintain font weight and family for DaisyUI components */
-.input, .textarea {
-  font-size: 16px !important;
-}
-
-/* Animated Gradient Text - Refined Palette */
-.gradient-text-animate {
-  background: linear-gradient(
-    to right, 
-    #818cf8 0%, 
-    #c084fc 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: #818cf8; /* Fallback for browsers that don't support text-clip */
-  animation: gradientHue 8s linear infinite;
-  display: inline-block;
-  will-change: filter;
-}
-
-@keyframes gradientHue {
-  0% { filter: hue-rotate(0deg); }
-  50% { filter: hue-rotate(45deg); }
-  100% { filter: hue-rotate(0deg); }
-}
-
-.hacker-text {
-  display: inline-flex;
-  align-items: baseline;
-  max-width: 100%;
-  width: fit-content;
-  position: relative;
-  overflow: visible;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-variant-ligatures: none;
-  text-shadow: 0 0 18px rgba(129, 140, 248, 0.22);
-}
-
-.hacker-text-inner {
-  display: inline-block;
-  min-width: 0;
-}
-
-.about-section {
-  isolation: isolate;
-}
-
-.about-depth-layer {
-  z-index: 0;
-  background:
-    radial-gradient(circle at 18% 24%, rgba(99, 102, 241, 0.13), transparent 28%),
-    radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.08), transparent 30%),
-    linear-gradient(180deg, var(--color-base-200) 0%, var(--color-base-100) 50%, var(--color-base-200) 100%);
-}
-
-.about-depth-layer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
-  opacity: 0.55;
-}
-
-.about-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(52px);
-  opacity: 0.56;
-  mix-blend-mode: screen;
-  animation: aboutOrbPulse 9s ease-in-out infinite;
-}
-
-.about-orb-one {
-  width: 24rem;
-  height: 24rem;
-  top: 9%;
-  left: 4%;
-  background: rgba(99, 102, 241, 0.2);
-}
-
-.about-orb-two {
-  width: 30rem;
-  height: 30rem;
-  right: 3%;
-  bottom: 5%;
-  background: rgba(236, 72, 153, 0.12);
-  animation-delay: -3s;
-}
-
-.about-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 2rem;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)),
-    radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.14), transparent 32%),
-    radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.08), transparent 34%);
-  box-shadow:
-    0 28px 80px rgba(0, 0, 0, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(18px);
-  transform: translateZ(0);
-}
-
-.about-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* ---- Scroll progress ---------------------------------------------------- */
+/* --p runs 0..1 with the page. Under the top bar on small screens, down the
+   sidebar's edge on large ones. */
+.ed-progress {
+  position: fixed;
+  z-index: 45;
+  top: calc(3.5rem - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
   pointer-events: none;
-  background:
-    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.1) 42%, transparent 68%);
-  opacity: 0.45;
-  transform: translateX(-130%);
-  transition: transform 900ms ease;
+  background: linear-gradient(90deg, #b600a8, #7621b0 55%, #be4c00);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  will-change: transform;
 }
-
-.about-card::after {
-  content: "";
-  position: absolute;
-  left: 1.25rem;
-  right: 1.25rem;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.72), transparent);
-  opacity: 0.75;
-}
-
-.about-card:hover::before {
-  transform: translateX(130%);
-}
-
-.about-equal-card {
-  min-height: clamp(26rem, 42vw, 32rem);
-  display: flex;
-  flex-direction: column;
-}
-
-.about-profile-card {
-  justify-content: flex-start;
-}
-
-.about-copy {
-  text-wrap: pretty;
-}
-
-.about-cta-card {
-  min-height: 14rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.about-education-card {
-  min-height: 15rem;
-}
-
-.about-education-panel {
-  justify-content: space-between;
-}
-
-html[data-theme="light"] .about-card {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.72)),
-    radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.11), transparent 32%),
-    radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.08), transparent 34%);
-  border-color: rgba(79, 70, 229, 0.13);
-  box-shadow:
-    0 26px 72px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
-}
-
-@keyframes aboutOrbPulse {
-  0%, 100% {
-    opacity: 0.38;
-    transform: scale(0.96);
-  }
-
-  50% {
-    opacity: 0.62;
-    transform: scale(1.05);
-  }
-}
-
-@media (max-width: 1023px) {
-  .mobile-project-shell {
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
-      radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.15), transparent 36%),
-      radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.1), transparent 34%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:
-      0 24px 70px rgba(0, 0, 0, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-
-  html[data-theme="light"] .mobile-project-shell {
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.68)),
-      radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.13), transparent 36%),
-      radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.1), transparent 34%);
-    border-color: rgba(79, 70, 229, 0.13);
-    box-shadow:
-      0 24px 60px rgba(15, 23, 42, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  }
-
-  .about-card {
-    border-radius: 1.5rem;
-  }
-
-  .about-equal-card {
-    min-height: clamp(25rem, 90vw, 30rem);
-  }
-
-  .about-education-card {
-    min-height: auto;
-  }
-
-  .mobile-project-shell {
-    border-radius: 1.9rem;
-    isolation: isolate;
-    overflow: hidden;
-  }
-
-  .mobile-project-shell::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(120deg, transparent 0%, rgba(99, 102, 241, 0.12) 42%, transparent 70%);
-    opacity: 0.75;
-    transform: translateX(-120%);
-    animation: mobileSurfaceSheen 8s ease-in-out infinite;
-  }
-
-  .mobile-project-shell::after {
-    content: "";
-    position: absolute;
-    left: 1.25rem;
-    right: 1.25rem;
+@media (min-width: 1024px) {
+  .ed-progress {
     top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.75), transparent);
-    opacity: 0.8;
-  }
-
-  .mobile-works-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 42px 42px;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 16%, black 76%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, black 16%, black 76%, transparent);
-    opacity: 0.55;
-  }
-
-}
-
-@keyframes mobileSurfaceSheen {
-  0%, 54% { transform: translateX(-120%); }
-  72%, 100% { transform: translateX(120%); }
-}
-
-/* Hide Next.js Dev Overlay / Turbopack circular badge in dev mode */
-nextjs-portal,
-#nextjs-dev-overlay,
-#nextjs-dev-overlay-button,
-[data-nextjs-dialog-overlay] {
-  display: none !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-}
-
-/* Hologram High Animation Styles */
-@keyframes hologramFlicker {
-  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
-    opacity: 0.95;
-    filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.2)) saturate(1);
-  }
-  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
-    opacity: 0.35;
-    filter: drop-shadow(0 0 2px rgba(34, 211, 238, 0.1)) saturate(1.8) hue-rotate(30deg);
+    bottom: 0;
+    left: calc(17rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #b600a8, #7621b0 55%, #be4c00);
+    transform: scaleY(var(--p, 0));
+    transform-origin: top;
   }
 }
 
-@keyframes scanlineSweep {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(300%); }
+/* ---- Editorial layout -------------------------------------------------- */
+/* Things rise into place once, on load. */
+.ed-rise {
+  animation: ed-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
 }
-
-@keyframes dashFlow {
-  to {
-    stroke-dashoffset: -24;
+@keyframes ed-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
   }
 }
 
-@keyframes chromaticFlicker {
-  0%, 100% {
-    text-shadow: 0 0 2px rgba(34, 211, 238, 0.3);
-    transform: translate(0, 0);
+/* The name scales with its own column, so it never overflows at any width. */
+.ed-name-box {
+  container-type: inline-size;
+}
+.ed-name {
+  font-size: clamp(2.75rem, 19cqw, 8.5rem);
+}
+
+/* The portrait's studio frame. --tx / --ty run from -1 to 1 with the mouse. */
+.ed-studio {
+  --tx: 0;
+  --ty: 0;
+}
+.ed-frame {
+  overflow: hidden;
+  background:
+    radial-gradient(70% 55% at calc(50% + var(--tx) * 6%) calc(34% + var(--ty) * 4%), var(--studio-light), transparent 72%),
+    linear-gradient(180deg, var(--studio-top), var(--studio-bottom));
+}
+.ed-photo {
+  transform: translate3d(calc(-50% + var(--tx) * -10px), calc(var(--ty) * -6px), 0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.ed-photo img {
+  filter: grayscale(1) contrast(1.12) brightness(1.06);
+  transition: filter 0.6s ease;
+}
+.ed-studio:hover .ed-photo img {
+  filter: grayscale(0.25) contrast(1.06) brightness(1.08);
+}
+/* A band of light that crosses the frame once when the pointer arrives. */
+.ed-sweep {
+  background: linear-gradient(105deg, transparent 40%, var(--sweep) 50%, transparent 60%);
+  transform: translate3d(-110%, 0, 0);
+}
+.ed-studio:hover .ed-sweep {
+  transform: translate3d(110%, 0, 0);
+  transition: transform 1.1s ease;
+}
+.ed-marks {
+  transform: translate3d(calc(var(--tx) * 5px), calc(var(--ty) * 4px), 0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  /* Each mark is two sides of a square; --sides picks which two. */
+  border: 0 solid var(--color-soft);
+  border-width: var(--sides);
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease;
+}
+.ed-studio:hover .ed-mark {
+  width: 20px;
+  height: 20px;
+  border-color: var(--color-mist);
+}
+.ed-hairline {
+  background: linear-gradient(90deg, #b600a8, #7621b0 55%, #be4c00);
+}
+
+/* A section reached by its link draws the accent across its heading rule once. */
+.ed-arrive {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  section:target .ed-arrive {
+    animation: ed-arrive 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
   }
-  19.9% {
-    text-shadow: 0 0 2px rgba(34, 211, 238, 0.3);
-    transform: translate(0, 0);
+}
+@keyframes ed-arrive {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
   }
-  20% {
-    text-shadow: 1px -1px 0 #ff00ff, -1px 1px 0 #00ffff;
-    transform: translate(-1px, 1px);
+  55% {
+    opacity: 1;
+    transform: scaleX(1);
   }
-  21.5% {
-    text-shadow: -1.5px 1px 0 #ff00ff, 1.5px -1px 0 #00ffff;
-    transform: translate(1px, -1px);
-  }
-  22% {
-    text-shadow: 0 0 2px rgba(34, 211, 238, 0.3);
-    transform: translate(0, 0);
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
   }
 }
 
-.animate-hologram-flicker {
-  animation: hologramFlicker 6s linear infinite;
+/* Content fades up the first time it is scrolled into view. Without scripts,
+   or with reduced motion, it is simply there. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ed-reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .ed-reveal[data-in] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.animate-scanline {
-  animation: scanlineSweep 3s linear infinite;
+/* ---- Hover and press feedback ------------------------------------------- */
+/* Buttons give a little under the finger. */
+.ed-press {
+  transition:
+    transform 0.15s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.ed-press:active {
+  transform: translate3d(0, 1px, 0) scale(0.985);
 }
 
-.animate-dash-flow {
-  stroke-dasharray: 8, 4;
-  animation: dashFlow 1.5s linear infinite;
+/* A card that lights up: its outline brightens and the accent draws across
+   its top edge. Put .ed-lit on the card and .ed-draw on the accent line. */
+.ed-lit {
+  position: relative;
+}
+.ed-lit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 30%, transparent);
+  background: color-mix(in srgb, var(--color-mist) 3%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.ed-draw {
+  z-index: 3;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-lit:hover::after,
+.ed-lit:focus-within::after {
+  opacity: 1;
+}
+.ed-lit:hover .ed-draw,
+.ed-lit:focus-within .ed-draw {
+  transform: scaleX(1);
 }
 
-.animate-chromatic {
-  animation: chromaticFlicker 5s infinite;
+/* Project screenshots sit in greyscale like the portrait and wake up on hover. */
+.ed-shot {
+  filter: grayscale(1) contrast(1.05) brightness(var(--shot-brightness));
+  transition:
+    filter 0.6s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-card:hover .ed-shot,
+.ed-card:focus-within .ed-shot {
+  filter: none;
+  transform: scale(1.045);
 }
 
-@keyframes matrixFall {
-  0% { transform: translateY(-40%); }
-  100% { transform: translateY(15%); }
+/* List rows: the title steps aside and its number brightens. */
+.ed-row-title {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-row-mark {
+  transition: color 0.3s ease;
+}
+.ed-row:hover .ed-row-title {
+  transform: translate3d(6px, 0, 0);
+}
+.ed-row:hover .ed-row-mark {
+  color: var(--color-mist);
+}
+
+/* Timeline rows: an accent rule drops down the left and the text makes room. */
+.ed-exp {
+  position: relative;
+}
+.ed-exp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, #b600a8, #7621b0 55%, #be4c00);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-exp-body {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-exp-mark {
+  transition:
+    color 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .ed-exp:hover::before {
+    transform: scaleY(1);
+  }
+  .ed-exp:hover .ed-exp-body,
+  .ed-exp:hover .ed-exp-mark {
+    transform: translate3d(14px, 0, 0);
+  }
+  .ed-exp:hover .ed-exp-mark {
+    color: var(--color-mist);
+  }
+}
+
+/* Stack chips lift and fill slightly. */
+.ed-chip {
+  cursor: default;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.ed-chip:hover {
+  transform: translate3d(0, -2px, 0);
+  color: var(--color-mist);
+  border-color: var(--color-mist);
+  background-color: color-mix(in srgb, var(--color-mist) 7%, transparent);
+}
+
+/* Service cards. A poster face (number, large icon, large name) covers the
+   scope face (name, three points, link to the contact form), which is drawn
+   inverted: ink on a mist fill. With a mouse the card turns over on hover; on
+   touch screens it turns over on tap (data-open); keyboard focus on the link
+   turns it over everywhere. */
+.ed-service {
+  min-height: 20rem;
+  cursor: pointer;
+}
+.ed-service-scope {
+  --svc-strong: var(--color-ink);
+  --svc-text: color-mix(in srgb, var(--color-ink) 88%, var(--color-mist));
+  --svc-faint: color-mix(in srgb, var(--color-ink) 72%, var(--color-mist));
+  --svc-rule: color-mix(in srgb, var(--color-ink) 22%, var(--color-mist));
+  background: var(--color-mist);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.ed-service-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    var(--color-ink) 30%,
+    color-mix(in srgb, var(--color-mist) 6%, var(--color-ink)) 100%
+  );
+  transition: opacity 0.3s ease;
+}
+.ed-service-icon {
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-service[data-open] .ed-service-scope,
+.ed-service:focus-within .ed-service-scope {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ed-service[data-open] .ed-service-poster,
+.ed-service:focus-within .ed-service-poster {
+  opacity: 0;
+}
+.ed-service[data-open] .ed-service-icon,
+.ed-service:focus-within .ed-service-icon {
+  transform: scale(1.06);
+}
+.ed-service[data-open] .ed-draw {
+  transform: scaleX(1);
+}
+@media (min-width: 640px) {
+  .ed-service {
+    min-height: 22rem;
+  }
+}
+@media (hover: hover) {
+  .ed-service:hover .ed-service-scope {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ed-service:hover .ed-service-poster {
+    opacity: 0;
+  }
+  .ed-service:hover .ed-service-icon {
+    transform: scale(1.06);
+  }
+  .ed-service-tap {
+    display: none;
+  }
+}
+@media (hover: none) {
+  .ed-service-hover {
+    display: none;
+  }
+  /* A tap turns the card over, so only the link itself leads to the form. */
+  .ed-service-link::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-rise {
+    animation: none;
+  }
+  .ed-photo,
+  .ed-marks,
+  .ed-mark,
+  .ed-photo img,
+  .ed-studio:hover .ed-sweep,
+  .ed-press,
+  .ed-lit::after,
+  .ed-draw,
+  .ed-shot,
+  .ed-row-title,
+  .ed-exp::before,
+  .ed-exp-body,
+  .ed-exp-mark,
+  .ed-chip,
+  .ed-service-icon,
+  .ed-service-scope,
+  .ed-service-poster,
+  .ed-theme-opt {
+    transition: none;
+  }
+  .ed-sweep {
+    display: none;
+  }
+  .ed-press:active,
+  .ed-card:hover .ed-shot,
+  .ed-card:focus-within .ed-shot,
+  .ed-row:hover .ed-row-title,
+  .ed-exp:hover .ed-exp-body,
+  .ed-exp:hover .ed-exp-mark,
+  .ed-chip:hover,
+  .ed-service:hover .ed-service-icon,
+  .ed-service:focus-within .ed-service-icon,
+  .ed-service[data-open] .ed-service-icon,
+  .ed-studio:hover .ed-mark {
+    transform: none;
+  }
+  .ed-studio:hover .ed-mark {
+    width: 14px;
+    height: 14px;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
