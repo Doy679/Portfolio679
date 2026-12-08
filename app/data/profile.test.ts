@@ -17,3 +17,16 @@ describe('profile stats', () => {
     expect(stat?.value).toBe(String(projects.length));
   });
 });
+
+describe('social links', () => {
+  it('points at the Instagram and Facebook profiles', () => {
+    expect(PROFILE.links.instagram).toBe('https://www.instagram.com/Esmering.doy');
+    expect(PROFILE.links.facebook).toBe(
+      'https://www.facebook.com/people/Rondether-Gonzales/pfbid0kM2XLNwyAZEEXijANsZ6kRbSYJJu7AoNivCc4HQVhZGowrnnF715fBH7SEs6aEVWl/',
+    );
+  });
+
+  it('are all secure web addresses', () => {
+    for (const href of Object.values(PROFILE.links)) expect(href.startsWith('https://')).toBe(true);
+  });
+});

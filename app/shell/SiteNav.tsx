@@ -3,7 +3,7 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
-import { FaFacebook, FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa6';
 import { RESUME_HREF } from '../data/content';
 import { PROFILE, SECTIONS } from '../data/profile';
 import { activeIndex, cebuTime } from '../lib/shell-math';
@@ -13,6 +13,7 @@ import { ThemeButton, ThemeSwitch } from './ThemeToggle';
 const SOCIALS = [
   { label: 'GitHub', href: PROFILE.links.github, Icon: FaGithub },
   { label: 'LinkedIn', href: PROFILE.links.linkedin, Icon: FaLinkedin },
+  { label: 'Instagram', href: PROFILE.links.instagram, Icon: FaInstagram },
   { label: 'Facebook', href: PROFILE.links.facebook, Icon: FaFacebook },
 ];
 

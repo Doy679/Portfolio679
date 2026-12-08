@@ -7,7 +7,8 @@ export const siteConfig = {
   links: {
     github: "https://github.com/Doy679",
     linkedin: "https://www.linkedin.com/in/ron-dether-gonzales-6551942b8/",
-    facebook: "https://www.facebook.com/Doy679", // Updated based on probable profile
+    instagram: "https://www.instagram.com/Esmering.doy",
+    facebook: "https://www.facebook.com/people/Rondether-Gonzales/pfbid0kM2XLNwyAZEEXijANsZ6kRbSYJJu7AoNivCc4HQVhZGowrnnF715fBH7SEs6aEVWl/",
   },
   contact: {
     email: "gonzalesrondether86@gmail.com",
