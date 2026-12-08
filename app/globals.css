@@ -91,10 +91,17 @@ body {
 
 /* Stacking project cards. Each slot sticks below the top of the screen and the
    card inside is never taller than what is left of the visible viewport, so it
-   cannot be clipped on a short screen. 72px covers the largest stagger (56px)
-   plus a little breathing room. */
+   cannot be clipped on a short screen. The component sets --cards (how many)
+   and --i (which one); each card sits --stagger below the one before it. */
 .project-slot {
   --stick: 6rem;
+  /* Declared defaults rather than var() fallbacks: the CSS build was observed
+     to replace a whole var() with its fallback. */
+  --cards: 3;
+  --i: 0;
+  --stagger: 28px;
+  /* Room the staggered cards need, plus a little breathing space. */
+  --stack: calc((var(--cards) - 1) * var(--stagger) + 16px);
   position: sticky;
   top: var(--stick);
   height: 85svh;
@@ -106,10 +113,13 @@ body {
 }
 @media (max-height: 600px) {
   .project-slot {
+    /* Short screens: stack tighter so the screenshots keep their height. */
     --stick: 1rem;
+    --stagger: 10px;
     height: 100svh;
   }
 }
 .project-card {
-  max-height: calc(100svh - var(--stick) - 72px);
+  top: calc(var(--i) * var(--stagger));
+  max-height: calc(100svh - var(--stick) - var(--stack));
 }

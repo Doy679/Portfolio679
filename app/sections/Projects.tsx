@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import Image from 'next/image';
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import { FEATURED, type FeaturedProject, type Shot } from '../data/content';
@@ -41,10 +41,11 @@ function Card({
   const scale = useTransform(progress, [index / total, 1], [1, cardTargetScale(index, total)]);
 
   return (
-    <div className="project-slot">
+    // The stylesheet works out each card's offset and height limit from these two numbers.
+    <div className="project-slot" style={{ '--cards': total, '--i': index } as CSSProperties}>
       <motion.article
         className={`project-card relative flex flex-col gap-4 border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 pt-9 sm:gap-6 sm:p-6 sm:pt-8 md:p-8 ${ROUND}`}
-        style={{ scale: reduced ? 1 : scale, top: `${index * 28}px`, transformOrigin: 'top center' }}
+        style={{ scale: reduced ? 1 : scale, transformOrigin: 'top center' }}
       >
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-2 sm:px-3">
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">

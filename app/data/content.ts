@@ -85,6 +85,17 @@ const FEATURED_SHOTS: Record<string, [Shot, Shot, Shot]> = {
     { src: '/GraphicMate.webp', position: 'right center' },
     { src: '/projects/graphicmate-1.jpg', position: 'center' },
   ],
+  'Capital Home Mortgage': [
+    { src: '/projects/capital-home-mortgage-2.jpg', position: 'center' },
+    { src: '/projects/capital-home-mortgage-3.jpg', position: 'center top' },
+    { src: '/projects/capital-home-mortgage.jpg', position: 'right top' },
+  ],
+  // Left-anchored crops keep the site's chat pop-up (bottom right) out of frame.
+  'Red River Modular Homes': [
+    { src: '/projects/red-river-modular-homes-2.jpg', position: 'left top' },
+    { src: '/projects/red-river-modular-homes-3.jpg', position: 'left top' },
+    { src: '/projects/red-river-modular-homes.jpg', position: 'left top' },
+  ],
 };
 
 export const FEATURED: FeaturedProject[] = Object.entries(FEATURED_SHOTS).map(([title, images], index) => {
@@ -92,7 +103,7 @@ export const FEATURED: FeaturedProject[] = Object.entries(FEATURED_SHOTS).map(([
   if (!project) throw new Error(`Featured project not found: ${title}`);
   return {
     number: String(index + 1).padStart(2, '0'),
-    category: project.category ?? 'Web',
+    category: project.category ?? 'Website',
     name: project.title,
     link: project.link ?? '#',
     images,
