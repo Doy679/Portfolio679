@@ -1,11 +1,15 @@
-import LivingPortrait from './portrait/LivingPortrait';
+import About from './sections/About';
+import Hero from './sections/Hero';
+import Marquee from './sections/Marquee';
+import Services from './sections/Services';
 
 export default function Home() {
   return (
-    <main style={{ overflowX: 'clip', background: '#0C0C0C', minHeight: '200vh' }}>
-      <div style={{ width: 'min(600px, 92vw)', margin: '40px auto' }}>
-        <LivingPortrait alt="Portrait of Rondether Gonzales" />
-      </div>
+    <main className="bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
+      <Hero />
+      <Marquee />
+      <About />
+      <Services />
     </main>
   );
 }

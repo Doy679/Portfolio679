@@ -6,13 +6,9 @@
   --color-mist: #D7E2EA;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* Tailwind's base layer already applies the reset (border-box, zero margin and
+   padding). Repeating it here, outside a layer, would override every spacing
+   utility, so it is deliberately not restated. */
 
 html,
 body {
@@ -63,4 +59,31 @@ body {
   width: var(--tile);
   aspect-ratio: 420 / 270;
   flex: none;
+}
+
+/* Hero: fill the visible viewport, including on phones whose toolbars resize it. */
+.hero {
+  height: 100svh;
+  min-height: 420px;
+}
+
+/* The portrait keeps the spec's widths but is also capped by the viewport's
+   width and height (0.8427 is the photo's width / height), so it always fits. */
+.hero-portrait {
+  width: min(400px, 92vw, calc(62svh * 0.8427));
+}
+@media (min-width: 640px) {
+  .hero-portrait {
+    width: min(500px, calc(70svh * 0.8427));
+  }
+}
+@media (min-width: 768px) {
+  .hero-portrait {
+    width: min(600px, calc(76svh * 0.8427));
+  }
+}
+@media (min-width: 1024px) {
+  .hero-portrait {
+    width: min(clamp(640px, 78vh, 46vw), calc(88svh * 0.8427));
+  }
 }
