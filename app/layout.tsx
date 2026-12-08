@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Kanit } from 'next/font/google'
+import { JetBrains_Mono, Kanit } from 'next/font/google'
 import './globals.css'
 
 const kanit = Kanit({
   subsets: ['latin'],
   variable: '--font-kanit',
   weight: ['300', '400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+})
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  weight: ['400', '500'],
   display: 'swap',
 })
 
@@ -64,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={kanit.variable}>
+    <html lang="en" className={`${kanit.variable} ${mono.variable}`}>
       <body className={`${kanit.className} antialiased`}>{children}</body>
     </html>
   )
