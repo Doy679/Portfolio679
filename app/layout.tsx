@@ -1,20 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Montserrat, Poppins } from 'next/font/google'
+import { Kanit } from 'next/font/google'
 import './globals.css'
-import CustomCursor from './components/CustomCursor';
-import IntroLoader from './components/IntroLoader';
-import ScrollProgress from './components/ScrollProgress';
 
-const inter = Inter({ subsets: ['latin'] })
-const montserrat = Montserrat({ 
+const kanit = Kanit({
   subsets: ['latin'],
-  variable: '--font-montserrat',
-  weight: ['400', '500', '600', '700', '800', '900']
-})
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  weight: ['400', '500', '600', '700']
+  variable: '--font-kanit',
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -72,19 +64,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-theme="dark" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className={`${inter.className} ${montserrat.variable} ${poppins.variable} font-sans antialiased w-full relative bg-base-100 transition-colors duration-500 text-base-content`}>
-        <IntroLoader />
-        <CustomCursor />
-        <ScrollProgress />
-        <div className="flex flex-col min-h-screen w-full relative">
-          {children}
-        </div>
-      </body>
+    <html lang="en" className={kanit.variable}>
+      <body className={`${kanit.className} antialiased`}>{children}</body>
     </html>
   )
 }
