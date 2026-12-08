@@ -11,7 +11,8 @@
     "setup-smtp": "bash setup-smtp.sh",
     "test-smtp": "node test-smtp.js",
     "update-smtp": "bash update-smtp-password.sh",
-    "test": "vitest run"
+    "test": "vitest run",
+    "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

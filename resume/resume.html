@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rondether Gonzales — Resume</title>
+    <!--
+      Source of public/cv.pdf and public/Rondether_Gonzales_Resume.pdf.
+      Edit this file, then run: npm run resume
+      It is laid out for one A4 page; check the PDF still fits after editing.
+    -->
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      :root {
+        --ink: #0f172a;
+        --text: #334155;
+        --faint: #64748b;
+        --blue: #0284c7;
+        --green: #047857;
+        --rule: #cbd5e1;
+        --chip: #f1f5f9;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        width: 210mm;
+        height: 296mm;
+        overflow: hidden;
+        padding: 9mm 10mm 8mm;
+        font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+        font-size: 7.8pt;
+        line-height: 1.3;
+        color: var(--text);
+      }
+      a {
+        color: var(--blue);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 6mm;
+        padding-bottom: 2.2mm;
+        border-bottom: 0.7mm solid var(--blue);
+      }
+      header img {
+        width: 25mm;
+        height: 31mm;
+        object-fit: cover;
+        border: 0.5mm solid var(--blue);
+        border-radius: 1.2mm;
+      }
+      h1 {
+        font-size: 19pt;
+        line-height: 1.1;
+        letter-spacing: 0.01em;
+        color: var(--ink);
+      }
+      .role {
+        margin-top: 1mm;
+        font-size: 9.6pt;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: var(--blue);
+      }
+      .contact {
+        margin-top: 1.4mm;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6mm 3.2mm;
+        font-size: 8pt;
+      }
+      .contact span {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.1mm;
+        white-space: nowrap;
+      }
+      .contact svg {
+        width: 3mm;
+        height: 3mm;
+        fill: none;
+        stroke: var(--faint);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Columns */
+      main {
+        display: grid;
+        grid-template-columns: 53mm 1fr;
+        column-gap: 4mm;
+        margin-top: 3mm;
+      }
+      aside {
+        padding-right: 1.5mm;
+        border-right: 0.2mm solid var(--rule);
+      }
+      h2 {
+        margin-bottom: 1.4mm;
+        padding-bottom: 0.7mm;
+        border-bottom: 0.45mm solid var(--blue);
+        font-size: 9.6pt;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+      }
+      section + section {
+        margin-top: 2.6mm;
+      }
+      h3 {
+        margin: 1.5mm 0 0.9mm;
+        font-size: 8.4pt;
+        letter-spacing: 0.04em;
+        color: var(--blue);
+      }
+      h3:first-of-type {
+        margin-top: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.1mm;
+      }
+      .chips li {
+        list-style: none;
+        padding: 0.45mm 1.4mm;
+        border: 0.2mm solid var(--rule);
+        border-radius: 0.8mm;
+        background: var(--chip);
+        color: var(--ink);
+      }
+      .plain li {
+        list-style: none;
+        padding-left: 2mm;
+        text-indent: -2mm;
+      }
+      .plain li::before {
+        content: '• ';
+      }
+      .entry + .entry {
+        margin-top: 1.5mm;
+      }
+      .entry b {
+        display: block;
+        color: var(--ink);
+      }
+      .entry .place {
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .entry .note {
+        font-weight: 700;
+        color: var(--green);
+      }
+      .entry small {
+        display: block;
+        font-size: 7.2pt;
+        color: var(--faint);
+      }
+      .entry .tel {
+        color: var(--ink);
+      }
+
+      /* Projects */
+      .summary {
+        text-align: justify;
+      }
+      .project {
+        padding: 1.1mm 2mm 1.2mm;
+        border: 0.2mm solid var(--rule);
+        border-left: 0.7mm solid var(--blue);
+        border-radius: 0.8mm;
+        background: #f8fafc;
+      }
+      .project + .project {
+        margin-top: 1.3mm;
+      }
+      .project .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 3mm;
+      }
+      .project .top a {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .project b {
+        font-size: 8.3pt;
+        color: var(--ink);
+      }
+      .project .tech {
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .project .impact {
+        font-weight: 700;
+        color: var(--green);
+      }
+      .project ul {
+        margin-top: 0.3mm;
+      }
+      .project li b {
+        font-size: inherit;
+      }
+
+      /* Experience */
+      .job + .job {
+        margin-top: 1.6mm;
+      }
+      .job .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .job b {
+        font-size: 8.3pt;
+        color: var(--ink);
+      }
+      .job .when {
+        color: var(--faint);
+      }
+      .job .place {
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .job ul {
+        margin: 0.4mm 0 0 2mm;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="photo.jpg" alt="" />
+      <div>
+        <h1>RONDETHER GONZALES S.</h1>
+        <p class="role">JUNIOR FRONT-END DEVELOPER &amp; IT WEB SYSTEMS SPECIALIST</p>
+        <p class="contact">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z" /><circle cx="12" cy="10" r="2.500" /></svg>
+            Tingub, Mandaue City, Cebu, Philippines
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+            +63 985 906 5880
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+            <a href="mailto:gonzalesrondether86@gmail.com">gonzalesrondether86@gmail.com</a>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+            Portfolio: <a href="https://rgonzales679.southdream.net/">rgonzales679.southdream.net</a>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5l-3 14" /></svg>
+            GitHub: <a href="https://github.com/Doy679">github.com/Doy679</a>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1" /><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1" /></svg>
+            LinkedIn: <a href="https://www.linkedin.com/in/ron-dether-gonzales-6551942b8/">ron-dether-gonzales</a>
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <aside>
+        <section>
+          <h2>TECHNICAL SKILLS</h2>
+          <h3>LANGUAGES</h3>
+          <ul class="chips">
+            <li>JavaScript (ES6+)</li>
+            <li>TypeScript</li>
+            <li>HTML5 / CSS3</li>
+          </ul>
+          <h3>FRAMEWORKS &amp; LIBRARIES</h3>
+          <ul class="chips">
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Tailwind CSS</li>
+            <li>DaisyUI</li>
+            <li>GSAP</li>
+            <li>Framer Motion</li>
+            <li>Angular</li>
+          </ul>
+          <h3>BACKEND &amp; STORAGE</h3>
+          <ul class="chips">
+            <li>Node.js</li>
+            <li>Supabase</li>
+            <li>MySQL</li>
+            <li>RESTful APIs</li>
+          </ul>
+          <h3>CMS &amp; SITE BUILDERS</h3>
+          <ul class="chips">
+            <li>WordPress</li>
+            <li>Elementor</li>
+          </ul>
+          <h3>TOOLS &amp; ENVIRONMENTS</h3>
+          <ul class="chips">
+            <li>Git / GitHub</li>
+            <li>Linux Mint / Bash</li>
+            <li>cPanel &amp; Hosting</li>
+            <li>Vercel / Netlify</li>
+            <li>AI Workflow Tools</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>HOSTING &amp; IT SUPPORT</h2>
+          <ul class="plain">
+            <li>cPanel &amp; DNS routing</li>
+            <li>SMTP/IMAP email debug</li>
+            <li>SSL &amp; Disk quota limits</li>
+            <li>Routine server backups</li>
+            <li>Hardware / Helpdesk IT</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>EDUCATION</h2>
+          <div class="entry">
+            <b>BS Information Technology</b>
+            <span class="place">Benedicto College</span>
+            <small>2022 – 2026 | Mandaue City</small>
+            <span class="note">Dean's Lister (2023, 2024)</span>
+          </div>
+          <div class="entry">
+            <b>Senior High School</b>
+            <small>Univ. of Cebu Lapu-Lapu &amp; Mandaue <span style="white-space: nowrap">(2018–2020)</span></small>
+          </div>
+          <div class="entry">
+            <b>Junior High School</b>
+            <small>Tingub National High School (2016–2017)</small>
+          </div>
+        </section>
+
+        <section>
+          <h2>CHARACTER REFERENCES</h2>
+          <div class="entry">
+            <b>Gene Paul Cueva</b>
+            <small>Dean, Computer Studies — Benedicto Coll.</small>
+            <span class="tel">0927 586 5880</span>
+          </div>
+          <div class="entry">
+            <b>Leny B. Yamilo</b>
+            <small>BSIT Professor — Benedicto Coll.</small>
+            <span class="tel">0945 236 8324</span>
+          </div>
+        </section>
+      </aside>
+
+      <div>
+        <section>
+          <h2>PROFESSIONAL SUMMARY</h2>
+          <p class="summary">
+            BSIT graduate (Dean's Lister) with hands-on experience in frontend development (React, Next.js, Tailwind CSS,
+            GSAP) and web systems operations (cPanel, DNS, SMTP/IMAP, backups). Built and shipped live business systems,
+            customer portals, and e-commerce storefronts, and maintain WordPress client sites. Ready for full-time or
+            contract roles.
+          </p>
+        </section>
+
+        <section>
+          <h2>FEATURED WEB PROJECTS (FROM PORTFOLIO)</h2>
+
+          <div class="project">
+            <div class="top">
+              <b>Graphicmate Enterprise — Sublimation Workflow System</b>
+              <a href="https://graphicmate.southdream.net/login">graphicmate.southdream.net</a>
+            </div>
+            <p class="tech">Next.js • React • Tailwind CSS • Enterprise Role Auth • Workflow Automation</p>
+            <p>Custom apparel manufacturing and sublimation printing workflow system with production logging.</p>
+            <p class="impact">✓ Impact: Gave staff real-time production tracking across departments.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>AiCon Clothing — Performance Sportswear Storefront</b>
+              <a href="https://www.artingredientconcepts.com/">artingredientconcepts.com</a>
+            </div>
+            <p class="tech">Next.js • React • Tailwind CSS • Supabase • Headless CMS • E-commerce</p>
+            <p>Custom athletic apparel platform with size chart guidance and quote requests for team orders.</p>
+            <p class="impact">✓ Impact: One storefront for catalog, sizing, and team quotes, replacing scattered social threads.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>Byahero Motors E-Vehicle — EV Launch &amp; Test-Drive Portal</b>
+              <a href="https://www.byahero.org/">byahero.org</a>
+            </div>
+            <p class="tech">Next.js • React • Tailwind CSS • Lead Capture • Responsive UX</p>
+            <p>Electric vehicle launch site with a benefit-led product story and showroom slot reservation.</p>
+            <p class="impact">✓ Impact: Let booth staff capture showroom walk-in leads digitally, without paper intake lists.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>Capital Home Mortgage — Mortgage Lender Website</b>
+              <a href="https://capitalhomemortgage.com/">capitalhomemortgage.com</a>
+            </div>
+            <p class="tech">WordPress • Elementor • UI &amp; Layout • Site Maintenance</p>
+            <p>Build and update pages, improve the interface and page layouts, and keep the site maintained.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>Red River Modular Homes — Home Dealer Website</b>
+              <a href="https://redrivermodularhomes.com/">redrivermodularhomes.com</a>
+            </div>
+            <p class="tech">WordPress • Elementor • UI &amp; Layout • Site Maintenance</p>
+            <p>Page building, UI and layout enhancements, and ongoing maintenance for a Texas home dealer.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>Ridge Theory CRM — Pipeline &amp; Activity Tracking</b>
+              <a href="https://crm-system-seven-delta.vercel.app/login">crm-system-seven-delta.vercel.app</a>
+            </div>
+            <p class="tech">React • Next.js • Node.js • Session Authentication • Lead Flow</p>
+            <p>Customer management platform for tracking leads, deals, and daily activities.</p>
+            <p class="impact">✓ Impact: One secure dashboard for the client pipeline and daily tasks.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>Senior High School Grading System (Capstone Project)</b>
+              <a href="https://capstone-grading-system.vercel.app/account/login">capstone-grading-system.vercel.app</a>
+            </div>
+            <p class="tech">Angular • Node.js • MySQL • Scalable Database &amp; Reports</p>
+            <p>Academic record system that stores student profiles and automates weighted grade computation.</p>
+            <p class="impact">✓ Impact: Produces grade reports consistently, replacing manual computation.</p>
+          </div>
+
+          <div class="project">
+            <div class="top">
+              <b>Other Works: Codigo, Federation Co-op, Vicoy &amp; Tools</b>
+              <a href="https://rgonzales679.southdream.net/#projects">View on Portfolio</a>
+            </div>
+            <ul class="plain">
+              <li><b>Codigo Apparel (<a href="https://decodetheculture.vercel.app/">decodetheculture.vercel.app</a>):</b> Streetwear e-commerce storefront tuned for fast mobile loads.</li>
+              <li><b>Federation Cooperatives (<a href="https://fonuscebu.vercel.app/">fonuscebu.vercel.app</a>):</b> Admin dashboard and public portal that cut repeated manual entry.</li>
+              <li><b>Vicoy Photography (<a href="https://vicoyphotography.vercel.app/">vicoyphotography.vercel.app</a>):</b> Photography portfolio with client galleries and booking calls to action.</li>
+              <li><b>WiFi Test PH:</b> Regional network speed &amp; latency diagnostic tool.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>WORK EXPERIENCE</h2>
+          <div class="job">
+            <div class="top">
+              <b>Freelance Web Developer &amp; IT Systems Specialist</b>
+              <span class="when">2026 – Present</span>
+            </div>
+            <p class="place">Remote Client Systems &amp; Web Development</p>
+            <ul class="plain">
+              <li>Build and deploy responsive web apps, e-commerce storefronts, and internal dashboards.</li>
+              <li>WordPress and Elementor development, layout improvements, and ongoing maintenance for client sites.</li>
+              <li>cPanel administration, DNS configuration, SSL setup, and email server troubleshooting.</li>
+              <li>Regular backup routines and system integrity checks.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <div class="top">
+              <b>Encoder &amp; Operations Staff</b>
+              <span class="when">2020 – 2022</span>
+            </div>
+            <p class="place">J&amp;T Express — Mandaue City, Cebu</p>
+            <ul class="plain">
+              <li>Encoded logistics shipment records with precision and assisted dispatch workflows.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
