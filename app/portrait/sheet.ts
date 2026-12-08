@@ -24,7 +24,7 @@ export const DEFAULT_SHEET: SheetConfig = {
   stiffness: 90,
   coupling: 2600,
   damping: 9,
-  maxOffset: 0.3,
+  maxOffset: 0.22,
   minGap: 0.25,
 };
 
@@ -38,6 +38,8 @@ export interface Sheet {
   acc: number;
   /** Scratch: displacement from target. */
   u: Float32Array;
+  /** Scratch: where every node stood before the current step. */
+  prev: Float32Array;
 }
 
 export function createSheet(cfg: Partial<SheetConfig> = {}): Sheet {
@@ -59,6 +61,7 @@ export function createSheet(cfg: Partial<SheetConfig> = {}): Sheet {
     vel: new Float32Array(rest.length),
     acc: 0,
     u: new Float32Array(rest.length),
+    prev: Float32Array.from(rest),
   };
 }
 
@@ -119,6 +122,8 @@ export function step(sheet: Sheet): void {
     u[i + 1] = pos[i + 1] - ty;
   }
 
+  sheet.prev.set(pos);
+
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const i = (r * cols + c) * 2;
@@ -160,7 +165,56 @@ export function step(sheet: Sheet): void {
     }
   }
 
+  // Ordering rows and columns stops axis-aligned folds; holdBack() stops the rest.
   untangle(sheet);
+  holdBack(sheet);
+}
+
+/** No triangle may end a step smaller than this fraction of its resting area. */
+const SAFE_AREA = 0.04;
+
+/**
+ * If any triangle is about to flip (a diagonal fold), take a shorter step from where the sheet stood before (which was sound),
+ * down to no step at all. The sheet slows for an instant instead of folding.
+ */
+function holdBack(sheet: Sheet): void {
+  if (minTriangleArea(sheet) >= SAFE_AREA) return;
+  const { pos, vel, prev, u } = sheet;
+  for (let i = 0; i < pos.length; i++) u[i] = pos[i] - prev[i];
+  for (const t of [0.5, 0.25, 0.1, 0]) {
+    for (let i = 0; i < pos.length; i++) pos[i] = prev[i] + u[i] * t;
+    if (t === 0 || minTriangleArea(sheet) >= SAFE_AREA) {
+      for (let i = 0; i < vel.length; i++) vel[i] *= t;
+      return;
+    }
+  }
+}
+
+function cross(p: Float32Array, a: number, b: number, c: number): number {
+  return (p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[c] - p[a]) * (p[b + 1] - p[a + 1]);
+}
+
+/**
+ * Smallest triangle area as a fraction of its resting area, over the same two
+ * triangles per cell that the renderer draws. Zero or less means a fold.
+ */
+export function minTriangleArea(sheet: Sheet): number {
+  const { cols, rows } = sheet.cfg;
+  let min = Infinity;
+  for (let r = 0; r < rows - 1; r++) {
+    for (let c = 0; c < cols - 1; c++) {
+      const a = (r * cols + c) * 2;
+      const b = a + 2;
+      const d = a + cols * 2;
+      const e = d + 2;
+      min = Math.min(
+        min,
+        cross(sheet.pos, a, d, b) / cross(sheet.rest, a, d, b),
+        cross(sheet.pos, b, d, e) / cross(sheet.rest, b, d, e),
+      );
+    }
+  }
+  return min;
 }
 
 /** Keep every row ordered in x and every column ordered in y, so the sheet cannot fold. */

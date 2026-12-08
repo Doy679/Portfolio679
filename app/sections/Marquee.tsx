@@ -19,14 +19,15 @@ export default function Marquee() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    // With reduced motion the rows stay where the stylesheet puts them; the links still work.
+    // With reduced motion the stylesheet lays the tiles out as a still grid instead.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let raf = 0;
     let last = 0;
     let elapsed = 0;
     let onScreen = false;
-    let held = false;
+    let hovered = false;
+    let focused = false;
     let sectionTop = 0;
     let spans: number[] = [];
 
@@ -44,7 +45,7 @@ export default function Marquee() {
     const frame = (time: number) => {
       raf = 0;
       // While the pointer rests on a tile the drift waits, so links are easy to hit.
-      if (!held) elapsed += Math.min(time - last, 100);
+      if (!hovered && !focused) elapsed += Math.min(time - last, 100);
       last = time;
       const travel = marqueeTravel(marqueeOffset(window.scrollY, sectionTop, window.innerHeight), elapsed, DRIFT);
       rowRefs.current.forEach((row, r) => {
@@ -71,16 +72,16 @@ export default function Marquee() {
     };
 
     const onEnter = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse') held = true;
+      if (event.pointerType === 'mouse') hovered = true;
     };
     const onLeave = () => {
-      held = false;
+      hovered = false;
     };
     const onFocusIn = () => {
-      held = true;
+      focused = true;
     };
     const onFocusOut = () => {
-      held = false;
+      focused = false;
     };
     const onVisibility = () => (document.hidden ? stop() : start());
 
@@ -143,7 +144,7 @@ export default function Marquee() {
                 <>
                   <Image
                     src={project.src}
-                    alt={real ? `${project.title} website` : ''}
+                    alt=""
                     width={420}
                     height={270}
                     loading="lazy"

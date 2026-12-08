@@ -53,7 +53,8 @@ export function resolveFrame(id: FrameId, sources: Record<FrameId, string | null
 export const CROSSFADE_MS = 70;
 export const STRETCH_AT = 0.12;
 export const PULL_AT = 0.26;
-export const MAX_PULL = 0.34;
+/** Kept at the sheet's maxOffset: a larger pull would fold the mesh and leave the canvas. */
+export const MAX_PULL = 0.22;
 export const IDLE_MIN_MS = 30000;
 export const IDLE_MAX_MS = 45000;
 
@@ -63,7 +64,8 @@ const TAP_MS = 450;
 const RECOIL_MS = 600;
 const SHAKE_WINDOW_MS = 900;
 const SHAKE_REVERSALS = 4;
-const SHAKE_MIN_TRAVEL = 0.02;
+/** How far back the pointer must come from its furthest point to count as turning round. */
+const SHAKE_MIN_TRAVEL = 0.04;
 const DIZZY_MS = 2600;
 const CHEER_MS = 500;
 const ACT_MS = 2400;
@@ -96,6 +98,8 @@ export interface Brain {
   pointerDown(nx: number, ny: number, now: number): void;
   pointerDrag(nx: number, ny: number, now: number): void;
   pointerUp(now: number): void;
+  /** The browser took the press away (for example to scroll the page): let go with no reaction. */
+  pointerCancel(now: number): void;
   setScroll(progress: number): void;
   setContact(mode: ContactMode, dirX: number, dirY: number, now: number): void;
   update(now: number): BrainFrame;
@@ -118,6 +122,7 @@ export function createBrain(opts: BrainOptions): Brain {
   let cursor: { x: number; y: number } | null = null;
   let press: { x0: number; y0: number; x: number; y: number; at: number } | null = null;
   let lastDir = 0;
+  let extreme = 0;
   let reversals: number[] = [];
   let tapStart = 0;
   let tapUntil = 0;
@@ -263,17 +268,26 @@ export function createBrain(opts: BrainOptions): Brain {
       if (!Number.isFinite(nx) || !Number.isFinite(ny)) return;
       press = { x0: nx, y0: ny, x: nx, y: ny, at: now };
       lastDir = 0;
+      extreme = nx;
       reversals = [];
       touched(now);
     },
 
     pointerDrag(nx, ny, now) {
       if (!press || !Number.isFinite(nx) || !Number.isFinite(ny)) return;
-      const moved = nx - press.x;
-      if (Math.abs(moved) >= SHAKE_MIN_TRAVEL) {
-        const dir = Math.sign(moved);
-        if (lastDir !== 0 && dir !== lastDir) reversals.push(now);
-        lastDir = dir;
+      // Measured from the furthest point reached, not per event, so a shake is
+      // seen the same whether the pointer reports 60 or 1000 times a second.
+      if (lastDir === 0) {
+        if (Math.abs(nx - extreme) >= SHAKE_MIN_TRAVEL) {
+          lastDir = Math.sign(nx - extreme);
+          extreme = nx;
+        }
+      } else if ((nx - extreme) * lastDir > 0) {
+        extreme = nx;
+      } else if (Math.abs(nx - extreme) >= SHAKE_MIN_TRAVEL) {
+        lastDir = -lastDir;
+        extreme = nx;
+        reversals.push(now);
       }
       press.x = nx;
       press.y = ny;
@@ -298,6 +312,12 @@ export function createBrain(opts: BrainOptions): Brain {
         tapStart = now;
         tapUntil = now + RECOIL_MS;
       }
+      press = null;
+      touched(now);
+    },
+
+    pointerCancel(now) {
+      if (!press) return;
       press = null;
       touched(now);
     },

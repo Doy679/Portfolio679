@@ -12,7 +12,7 @@ const ROUND = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px]';
 
 function ShotFrame({ shot, alt, className, sizes }: { shot: Shot; alt: string; className: string; sizes: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-[28px] bg-[#D7E2EA]/5 sm:rounded-[50px] md:rounded-[60px] ${className}`}>
+    <div className={`relative overflow-hidden rounded-[20px] bg-[#D7E2EA]/5 sm:rounded-[50px] md:rounded-[60px] ${className}`}>
       <Image
         src={shot.src}
         alt={alt}
@@ -68,30 +68,32 @@ function Card({
               </h3>
             </div>
           </div>
-          <LiveProjectButton href={project.link} />
+          <LiveProjectButton href={project.link} ariaLabel={`Live project: ${project.name}`} />
         </div>
 
-        {/* The grid has a preferred height but may shrink, so the card always fits a short screen. */}
-        <div className="flex min-h-0 shrink gap-3 sm:gap-4" style={{ height: 'clamp(302px, calc(38vw + 12px), 586px)' }}>
-          <div className="flex w-[40%] min-h-0 flex-col gap-3 sm:gap-4">
+        {/* Phones: the main view on top at full width, the two smaller views side by side under it,
+            so each screenshot keeps roughly its own shape. Wider screens: two stacked on the left, main on the right.
+            The block has a preferred size but may shrink, so the card always fits a short screen. */}
+        <div className="project-shots flex min-h-0 shrink flex-col gap-3 sm:flex-row sm:gap-4">
+          <div className="project-shots-pair order-last flex min-h-0 flex-[1_1_0%] gap-3 sm:order-none sm:w-[40%] sm:flex-none sm:flex-col sm:gap-4">
             <ShotFrame
               shot={project.images[0]}
               alt={`${project.name}, first view`}
-              className="min-h-0 flex-[13_1_0%]"
-              sizes="(min-width: 1024px) 36vw, 40vw"
+              className="min-h-0 min-w-0 flex-[1_1_0%] sm:flex-[13_1_0%]"
+              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 40vw, 45vw"
             />
             <ShotFrame
               shot={project.images[1]}
               alt={`${project.name}, second view`}
-              className="min-h-0 flex-[18_1_0%]"
-              sizes="(min-width: 1024px) 36vw, 40vw"
+              className="min-h-0 min-w-0 flex-[1_1_0%] sm:flex-[18_1_0%]"
+              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 40vw, 45vw"
             />
           </div>
           <ShotFrame
             shot={project.images[2]}
             alt={`${project.name}, main view`}
-            className="min-h-0 w-[60%]"
-            sizes="(min-width: 1024px) 54vw, 60vw"
+            className="project-shots-main min-h-0 flex-[2_1_0%] sm:w-[60%] sm:flex-none"
+            sizes="(min-width: 1024px) 54vw, (min-width: 640px) 60vw, 90vw"
           />
         </div>
       </motion.article>

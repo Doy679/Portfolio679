@@ -5,11 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { FRAME_SOURCES, createBrain, type FrameId } from './brain';
 import { portraitBus } from './bus';
 import { writeTargets } from './pose';
-import { createRenderer } from './renderer';
+import { BLEED, createRenderer } from './renderer';
 import { advance, createSheet, impulse } from './sheet';
 
-/** Extra canvas around the photo, as a fraction of its size, so stretched edges are not cut off. */
-const BLEED = 0.14;
 const MAX_DPR = 2;
 const BREATH_SECONDS = 4.2;
 
@@ -125,6 +123,8 @@ export default function LivingPortrait({ alt, className = '' }: { alt: string; c
     };
     const onPointerDown = (event: PointerEvent) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
+      // The box may have moved since it was last measured (its entrance animation, for one).
+      rectStale = true;
       const [x, y] = toBox(event.clientX, event.clientY);
       dragging = event.pointerId;
       brain.pointerDown(x, y, performance.now());
@@ -138,7 +138,9 @@ export default function LivingPortrait({ alt, className = '' }: { alt: string; c
     const onPointerEnd = (event: PointerEvent) => {
       if (dragging !== event.pointerId) return;
       dragging = null;
-      brain.pointerUp(performance.now());
+      // A cancel means the browser took over, usually to scroll: that is not a tap.
+      if (event.type === 'pointercancel') brain.pointerCancel(performance.now());
+      else brain.pointerUp(performance.now());
       box.style.cursor = '';
     };
     const onMouseLeave = () => brain.pointerLeave(performance.now());
@@ -208,8 +210,8 @@ export default function LivingPortrait({ alt, className = '' }: { alt: string; c
   return (
     <div
       ref={boxRef}
-      className={`relative select-none ${reducedMotion ? '' : 'cursor-grab'} ${className}`}
-      style={{ aspectRatio: '1200 / 1424', touchAction: 'pan-y' }}
+      className={`relative select-none ${live ? 'cursor-grab' : ''} ${className}`}
+      style={{ aspectRatio: '1200 / 1424', touchAction: 'pan-y pinch-zoom' }}
     >
       {/* The plain photo: shown until WebGL has drawn, and kept when it cannot. */}
       <Image

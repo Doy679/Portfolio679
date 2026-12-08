@@ -29,7 +29,7 @@ export default function Hero() {
         </FadeIn>
       </div>
 
-      <div className="relative z-20 mt-auto flex items-end justify-between gap-4 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
+      <div className="pointer-events-none relative z-20 mt-auto flex items-end justify-between gap-4 px-6 *:pointer-events-auto pb-7 sm:pb-8 md:px-10 md:pb-10">
         <FadeIn
           as="p"
           delay={0.35}

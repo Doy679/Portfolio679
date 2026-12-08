@@ -62,6 +62,23 @@ body {
   flex: none;
 }
 
+/* Reduced motion: no moving rows. Show each project once in a still grid, so
+   every tile can be reached. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-row {
+    --tile: min(420px, calc(50vw - 1.5rem));
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 1rem;
+    transform: none;
+    will-change: auto;
+  }
+  .marquee-tile[aria-hidden='true'] {
+    display: none;
+  }
+}
+
 /* Hero: fill the visible viewport, including on phones whose toolbars resize it. */
 .hero {
   height: 100svh;
@@ -117,6 +134,31 @@ body {
     --stick: 1rem;
     --stagger: 10px;
     height: 100svh;
+  }
+}
+/* The screenshots block inside a card. */
+.project-shots {
+  /* Phones: 76px is everything beside the block (page padding, card border and
+     padding), so this keeps the screenshots close to their own 16:10 shape. */
+  height: calc((100vw - 76px) * 0.92);
+}
+@media (min-width: 640px) {
+  .project-shots {
+    height: clamp(302px, calc(38vw + 12px), 586px);
+  }
+}
+/* Short, wide screens (a phone on its side): all three views in one row, so
+   none of them is squeezed into a thin strip. */
+@media (min-width: 640px) and (max-height: 600px) {
+  .project-shots-pair {
+    flex-direction: row;
+    width: 62%;
+  }
+  .project-shots-pair > * {
+    flex: 1 1 0%;
+  }
+  .project-shots-main {
+    width: 38%;
   }
 }
 .project-card {

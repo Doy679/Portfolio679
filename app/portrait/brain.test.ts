@@ -208,3 +208,43 @@ describe('reduced motion', () => {
     expect(frame.impulses).toHaveLength(0);
   });
 });
+
+describe('review fixes', () => {
+  it('does not treat a cancelled press (a scroll that began on the photo) as a tap', () => {
+    const brain = createBrain({ now: 0 });
+    brain.pointerDown(0.5, 0.4, 1000);
+    brain.pointerCancel(1050);
+    const frame = brain.update(1051);
+    expect(frame.state).toBe('idle');
+    expect(frame.impulses).toHaveLength(0);
+    expect(frame.grab).toBeNull();
+  });
+
+  it('detects a shake made of many small pointer movements', () => {
+    const brain = createBrain({ now: 0 });
+    brain.pointerDown(0.5, 0.4, 0);
+    let t = 0;
+    let x = 0.5;
+    // Five sweeps of 0.2, each made of 40 tiny moves 4ms apart, as a fast mouse reports them.
+    for (let sweep = 0; sweep < 5; sweep++) {
+      const dir = sweep % 2 === 0 ? 1 : -1;
+      for (let k = 0; k < 40; k++) {
+        t += 4;
+        x += dir * 0.005;
+        brain.pointerDrag(x, 0.4, t);
+      }
+    }
+    expect(brain.update(t + 1).state).toBe('dizzy');
+  });
+
+  it('ignores hand tremor when counting shake reversals', () => {
+    const brain = createBrain({ now: 0 });
+    brain.pointerDown(0.5, 0.4, 0);
+    let t = 0;
+    for (let k = 0; k < 60; k++) {
+      t += 8;
+      brain.pointerDrag(0.5 + (k % 2 === 0 ? 0.004 : -0.004), 0.4, t);
+    }
+    expect(brain.update(t + 1).state).not.toBe('dizzy');
+  });
+});

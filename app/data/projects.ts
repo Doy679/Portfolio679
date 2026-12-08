@@ -140,22 +140,6 @@ export const projects: Project[] = [
         ]
     },
     {
-        title: "WiFi Test PH",
-        description: "A diagnostic tool for the Philippine network landscape, providing real-time metrics on connectivity and latency through a clean UI.",
-        image: "/wifitestph.png",
-        badges: ["JavaScript", "Responsive Design", "Data Visualization"],
-        link: "https://speedtestwifi.vercel.app/",
-        impact: "Developed a lightweight, high-precision diagnostic engine that provides accessible network insights for thousands of users across the region.",
-        category: "Tools / Utilities",
-        problem: "Regional network speed-testing utilities are frequently slow, ads-cluttered, and fail to load on low-bandwidth networks standard in remote Philippine islands.",
-        solution: "Developed an extremely lightweight, ad-free speed tester using native JavaScript that fetches metrics with minimal data consumption.",
-        contributions: [
-            "Built the lightweight latency and package-transfer testing calculations.",
-            "Designed a clean dashboard that maps speed metrics in real time.",
-            "Optimized core scripts to ensure the diagnostic tester loads immediately even on 3G connections."
-        ]
-    },
-    {
         title: "Codigo Clothing Apparel",
         description: "An urban e-commerce powerhouse built for high visual impact and rapid performance. Focuses on seamless shopping and urban culture.",
         image: "/Decodetheculture.webp",

@@ -73,7 +73,7 @@ const FEATURED_SHOTS: Record<string, [Shot, Shot, Shot]> = {
   'Byahero Motors E-Vehicle': [
     { src: '/projects/byahero-2.jpg', position: 'right center' },
     { src: '/projects/byahero-3.jpg', position: 'center bottom' },
-    { src: '/ByaheroMotors.webp', position: 'center' },
+    { src: '/projects/byahero-1.jpg', position: 'center' },
   ],
   'AiCon Clothing': [
     { src: '/projects/aicon-2.jpg', position: 'center' },

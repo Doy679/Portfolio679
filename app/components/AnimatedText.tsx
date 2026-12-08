@@ -37,7 +37,9 @@ export default function AnimatedText({ text, className, style }: { text: string;
   }
 
   return (
-    <p ref={ref} className={className} style={style} aria-label={text}>
+    <p ref={ref} className={className} style={style}>
+      {/* Screen readers get the sentence once; the animated letters are decoration. */}
+      <span className="sr-only">{text}</span>
       {words.map((chars, w) => (
         <span key={w} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">

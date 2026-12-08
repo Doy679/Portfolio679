@@ -3,6 +3,12 @@
 import type { FrameId } from './brain';
 import type { Sheet } from './sheet';
 
+/**
+ * Extra canvas around the photo, as a fraction of its size, so stretched edges
+ * are not cut off. Must stay above the sheet's maxOffset.
+ */
+export const BLEED = 0.24;
+
 export interface PortraitRenderer {
   setFrame(id: FrameId, image: TexImageSource): void;
   resize(cssWidth: number, cssHeight: number, dpr: number): void;
