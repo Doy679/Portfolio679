@@ -1,0 +1,123 @@
+/* "Portrait echo": the owner's portrait as a large, dim, steel-toned presence
+   behind the About text. The head rises behind the heading (like a magazine
+   masthead) and the dark suit sits behind the paragraph, which keeps the text
+   easy to read. Everything fades into #0C0C0C through masks. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Shared geometry for the portrait and its echo. The photo is 1200 x 1424.
+   Below 1280px the section is padded from the top, so the frame hangs from the
+   top edge and the face lands behind the heading. */
+.frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: clamp(500px, 130vw, 900px);
+  aspect-ratio: 1200 / 1424;
+  /* Fade every edge so no rectangle is ever visible. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.main {
+  transform: translateX(-50%);
+}
+
+/* A larger, softer second exposure of the same portrait, set off to the left.
+   It never moves, so its blur is painted once. Wide screens only. */
+.echo {
+  display: none;
+  transform-origin: 50% 0%;
+  transform: translateX(-92%) scale(1.3);
+  opacity: 0.3;
+}
+
+.breathe {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 36%;
+}
+
+.photo {
+  object-fit: cover;
+  opacity: 0.32;
+  /* Desaturate, then tint slightly cool to sit with the steel-grey palette. */
+  filter: grayscale(1) sepia(0.3) hue-rotate(175deg) saturate(0.8) contrast(1.05);
+}
+
+.echoPhoto {
+  object-fit: cover;
+  opacity: 0.3;
+  filter: grayscale(1) sepia(0.3) hue-rotate(175deg) saturate(0.8) blur(10px);
+}
+
+/* Quietens the portrait directly behind the text column. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse min(460px, 62%) 36% at 50% 54%,
+    rgba(12, 12, 12, 0.6) 0%,
+    rgba(12, 12, 12, 0.38) 55%,
+    rgba(12, 12, 12, 0) 100%
+  );
+}
+
+/* Guarantees plain #0C0C0C where the section meets its neighbours. */
+.edges {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, #0c0c0c 0%, rgba(12, 12, 12, 0) 12%),
+    linear-gradient(to top, #0c0c0c 0%, rgba(12, 12, 12, 0) 20%);
+}
+
+@media (min-width: 1024px) {
+  .echo {
+    display: block;
+  }
+}
+
+/* From 1280px the section centres its content, so the frame is centred too and
+   scales with the section's height. */
+@media (min-width: 1280px) {
+  .frame {
+    top: 50%;
+    height: min(112%, 1500px);
+  }
+  .main {
+    transform: translate(-50%, -48%);
+  }
+  .echo {
+    transform-origin: 50% 50%;
+    transform: translate(-92%, -48%) scale(1.3);
+  }
+}
+
+/* The one motion: a very slow breath. Transform only. */
+@media (prefers-reduced-motion: no-preference) {
+  .breathe {
+    animation: breathe 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}

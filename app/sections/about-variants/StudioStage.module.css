@@ -1,0 +1,191 @@
+/* "Studio stage" About backdrop: concentric steel rings turning slowly. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Lets the stage size itself from the section (cqw / cqh below). */
+  container-type: size;
+}
+
+/* Everything fades to the plain page colour at the section's top and bottom. */
+.fade {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 17%, #000 83%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 17%, #000 83%, transparent 100%);
+}
+
+/* A square centred on the text block. Its width tracks the section's diagonal,
+   so the outer rings always reach the four corner objects, on a tall phone and
+   on an ultra-wide screen alike. */
+.stage {
+  /* The text block sits slightly above centre (the section has more bottom
+     padding than top padding below 1280px). */
+  --lift: 24px;
+  position: absolute;
+  top: calc(50% - var(--lift));
+  left: 50%;
+  aspect-ratio: 1;
+  width: 120vmax; /* no container units */
+  width: max(104cqw, 104cqh); /* no hypot() */
+  translate: -50% -50%;
+}
+@supports (width: hypot(1px, 1px)) {
+  .stage {
+    width: calc(hypot(100cqw, 100cqh) * 0.92);
+  }
+}
+@media (min-width: 768px) {
+  .stage {
+    --lift: 32px;
+  }
+}
+@media (min-width: 1280px) {
+  .stage {
+    --lift: 0px;
+  }
+}
+
+/* Light falling off outwards from the main ring (ring C, 56% of the stage). */
+.ringLight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 53.6%,
+    rgba(215, 226, 234, 0.075) 53.9%,
+    rgba(215, 226, 234, 0.02) 64%,
+    transparent 73%
+  );
+}
+
+/* ---- Rings ---------------------------------------------------------------- */
+
+.ring {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: studio-stage-spin linear infinite;
+}
+
+.ringA {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation-duration: 260s;
+}
+.ringB {
+  top: 12%;
+  left: 12%;
+  width: 76%;
+  height: 76%;
+  animation-duration: 200s;
+  animation-direction: reverse;
+}
+.ringC {
+  top: 22%;
+  left: 22%;
+  width: 56%;
+  height: 56%;
+  animation-duration: 140s;
+}
+.ringD {
+  top: 31%;
+  left: 31%;
+  width: 38%;
+  height: 38%;
+  animation-duration: 180s;
+  animation-direction: reverse;
+}
+.ringE {
+  top: 38%;
+  left: 38%;
+  width: 24%;
+  height: 24%;
+  animation-duration: 110s;
+}
+
+@keyframes studio-stage-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Strokes. Widths are in screen pixels at every stage size. ------------ */
+
+.hair,
+.line,
+.dashed,
+.mid,
+.bright,
+.accent,
+.tickMinor,
+.tickMajor,
+.halo {
+  fill: none;
+  stroke: #d7e2ea;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.hair {
+  stroke-opacity: 0.13;
+}
+.line {
+  stroke-opacity: 0.22;
+}
+.dashed {
+  stroke-opacity: 0.3;
+  stroke-dasharray: 2 9;
+}
+.mid {
+  stroke-opacity: 0.42;
+  stroke-linecap: round;
+}
+.bright {
+  stroke-opacity: 0.8;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+.accent {
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+.tickMinor {
+  stroke-opacity: 0.2;
+}
+.tickMajor {
+  stroke-opacity: 0.45;
+}
+.halo {
+  stroke-opacity: 0.35;
+}
+
+/* ---- Readability ---------------------------------------------------------- */
+
+/* A soft pool of the page colour behind the paragraph and buttons. */
+.quiet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 800px);
+  height: 74%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(12, 12, 12, 0.88) 0%,
+    rgba(12, 12, 12, 0.72) 50%,
+    rgba(12, 12, 12, 0) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}

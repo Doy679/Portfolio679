@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
 import FadeIn from '../components/FadeIn';
@@ -40,7 +41,8 @@ const DECOR = [
   },
 ];
 
-export default function About() {
+/** `backdrop` is an optional decorative layer drawn behind everything in the section. */
+export default function About({ backdrop }: { backdrop?: ReactNode }) {
   return (
     <section
       id="about"
@@ -49,6 +51,7 @@ export default function About() {
       className="relative flex min-h-screen items-center justify-center px-5 pb-52 pt-40 sm:px-8 sm:pb-64 sm:pt-52 md:px-10 md:pb-80 md:pt-64 xl:py-24"
       style={{ overflowX: 'clip' }}
     >
+      {backdrop}
       {DECOR.map((item) => (
         <FadeIn
           key={item.src}
