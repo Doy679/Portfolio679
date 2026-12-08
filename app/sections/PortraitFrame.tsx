@@ -75,16 +75,23 @@ export default function PortraitFrame() {
         </div>
 
         <div aria-hidden="true" className="ed-hairline h-px" />
-        <p className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-dim sm:text-[11px]">
-          <span>Fig. 01 — Portrait</span>
+        <p className="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim min-[380px]:px-4 min-[380px]:tracking-[0.2em] sm:text-[11px]">
+          <span className="whitespace-nowrap">Fig. 01 — Portrait</span>
           <span className="truncate">Cebu, PH</span>
         </p>
 
         <dl className="grid grid-cols-2 divide-x divide-line">
           {PROFILE.stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse gap-1.5 px-4 py-4 sm:px-5 sm:py-5">
+            <div
+              key={stat.value}
+              className="flex flex-col-reverse justify-end gap-1.5 px-3 py-4 min-[380px]:px-4 sm:px-5 sm:py-5"
+            >
               <dt className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-dim sm:text-[11px]">
-                {stat.label}
+                {stat.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}{' '}
+                  </span>
+                ))}
               </dt>
               <dd className="text-4xl font-semibold leading-none tracking-tight text-mist tabular-nums sm:text-5xl">
                 {stat.value}

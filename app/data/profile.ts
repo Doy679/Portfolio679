@@ -25,9 +25,10 @@ export const PROFILE = {
   focus: ['React', 'Next.js', 'TypeScript', 'cPanel', 'DNS', 'SSL'],
   availability: 'Available for work',
   // The graduation year with the role they are going for, and the projects listed on this site.
+  // Each label is set in the same three lines so the two tiles stay the same height.
   stats: [
-    { value: '2026', label: 'Aspiring Junior Frontend Developer' },
-    { value: String(projects.length), label: 'Projects on this site' },
+    { value: '2026', lines: ['Aspiring Junior', 'Frontend', 'Developer'] },
+    { value: String(projects.length), lines: ['Live web apps', '& client', 'builds'] },
   ],
   links: siteConfig.links,
 };

@@ -13,8 +13,20 @@ describe('sections', () => {
 
 describe('profile stats', () => {
   it('count the projects that are really listed', () => {
-    const stat = PROFILE.stats.find((s) => s.label.toLowerCase().includes('project'));
+    const stat = PROFILE.stats.find((s) => s.lines.join(' ') === 'Live web apps & client builds');
     expect(stat?.value).toBe(String(projects.length));
+  });
+
+  // The two tiles sit side by side; equal line counts keep them the same height.
+  it('label every tile in the same number of short lines', () => {
+    expect(PROFILE.stats.map((s) => s.lines.join(' '))).toEqual([
+      'Aspiring Junior Frontend Developer',
+      'Live web apps & client builds',
+    ]);
+    for (const stat of PROFILE.stats) {
+      expect(stat.lines).toHaveLength(3);
+      for (const line of stat.lines) expect(line.length).toBeLessThanOrEqual(15);
+    }
   });
 });
 
