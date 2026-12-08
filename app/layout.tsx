@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { JetBrains_Mono, Kanit } from 'next/font/google'
+import localFont from 'next/font/local'
 import { PROFILE } from './data/profile'
 import { THEME_SCRIPT } from './lib/theme'
 import './globals.css'
@@ -7,17 +7,27 @@ import './globals.css'
 const TITLE = `${PROFILE.name} | ${PROFILE.role}`
 const DESCRIPTION = `${PROFILE.role} based in ${PROFILE.city}, Philippines. ${PROFILE.tagline}`
 
-const kanit = Kanit({
-  subsets: ['latin'],
+// Fonts are files in ./fonts, not fetched from Google while building: a build
+// must not depend on what a third-party server answers that minute.
+const kanit = localFont({
+  src: [
+    { path: './fonts/kanit-latin-300.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/kanit-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/kanit-latin-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/kanit-latin-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/kanit-latin-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/kanit-latin-800.woff2', weight: '800', style: 'normal' },
+    { path: './fonts/kanit-latin-900.woff2', weight: '900', style: 'normal' },
+  ],
   variable: '--font-kanit',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
   display: 'swap',
 })
 
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
+const mono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
   variable: '--font-jetbrains',
-  weight: ['400', '500'],
+  weight: '400 500',
+  style: 'normal',
   display: 'swap',
 })
 
