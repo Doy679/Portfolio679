@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * The About section's background: slow colour clouds, a dot grid that lights
- * up around the mouse, and a little film grain. Purely decorative.
+ * The About section's background: soft studio light from above, a fine line
+ * grid that brightens around the mouse, and a little film grain. Decorative only.
  */
 export default function AboutBackdrop() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,7 +14,7 @@ export default function AboutBackdrop() {
     const section = backdrop?.parentElement;
     if (!backdrop || !section) return;
 
-    // The clouds only drift while the section is on screen.
+    // The light only breathes while the section is on screen.
     const sight = new IntersectionObserver(([entry]) => {
       backdrop.toggleAttribute('data-visible', entry.isIntersecting);
     });
@@ -54,11 +54,10 @@ export default function AboutBackdrop() {
 
   return (
     <div ref={ref} aria-hidden="true" className="about-backdrop">
-      <div className="about-aurora about-aurora-a" />
-      <div className="about-aurora about-aurora-b" />
-      <div className="about-dots" />
+      <div className="about-light" />
+      <div className="about-grid" />
       <div className="about-glow" />
-      <div className="about-dots about-dots-lit" />
+      <div className="about-grid about-grid-lit" />
       <div className="about-grain" />
       <div className="about-edges" />
     </div>
