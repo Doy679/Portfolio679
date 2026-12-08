@@ -1,50 +1,31 @@
-import FadeIn from '../components/FadeIn';
+import { Code, Database, MonitorSmartphone, PenTool, Server, Sparkles, type LucideIcon } from 'lucide-react';
 import { SERVICES } from '../data/content';
+import { SECTIONS } from '../data/profile';
+import Reveal from '../shell/Reveal';
+import SectionHeader from '../shell/SectionHeader';
+
+// In the same order as SERVICES.
+const ICONS: LucideIcon[] = [Code, MonitorSmartphone, PenTool, Sparkles, Database, Server];
 
 export default function Services() {
   return (
-    <section
-      id="services"
-      className="rounded-t-[40px] bg-white px-5 py-20 text-[#0C0C0C] sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32"
-    >
-      <FadeIn
-        as="h2"
-        y={40}
-        className="mb-16 text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
-        style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
-      >
-        Services
-      </FadeIn>
-
-      <ul className="mx-auto max-w-5xl list-none">
-        {SERVICES.map((service, i) => (
-          <FadeIn
-            as="li"
-            key={service.number}
-            delay={i * 0.1}
-            className="flex items-center gap-5 border-t py-8 last:border-b sm:gap-8 sm:py-10 md:gap-12 md:py-12"
-            style={{ borderColor: 'rgba(12, 12, 12, 0.15)' }}
-          >
-            <span
-              aria-hidden="true"
-              className="shrink-0 font-black leading-none tabular-nums"
-              style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
-            >
-              {service.number}
-            </span>
-            <div className="flex min-w-0 flex-col gap-2">
-              <h3 className="font-medium uppercase" style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}>
-                {service.name}
-              </h3>
-              <p
-                className="max-w-2xl font-light leading-relaxed opacity-60"
-                style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}
-              >
-                {service.description}
-              </p>
-            </div>
-          </FadeIn>
-        ))}
+    <section id="services" aria-label="Services" className="py-16 sm:py-20">
+      <SectionHeader section={SECTIONS[4]} note="What I can take on" />
+      <ul className="mt-8 grid gap-px border border-mist/10 bg-mist/10 sm:grid-cols-2 xl:grid-cols-3">
+        {SERVICES.map((service, index) => {
+          const Icon = ICONS[index % ICONS.length];
+          return (
+            <Reveal as="li" key={service.name} delay={(index % 3) * 0.06} className="ed-service group relative flex flex-col bg-ink p-6 sm:p-7">
+              <span aria-hidden="true" className="ed-service-line ed-hairline absolute inset-x-0 top-0 h-px" />
+              <div className="flex items-start justify-between gap-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">Service {service.number}</p>
+                <Icon aria-hidden="true" strokeWidth={1} className="ed-service-icon size-12 shrink-0 text-mist/25 sm:size-14" />
+              </div>
+              <h3 className="mt-10 text-2xl font-semibold leading-tight tracking-tight text-mist">{service.name}</h3>
+              <p className="mt-3 text-[15px] font-light leading-relaxed text-mist/65">{service.description}</p>
+            </Reveal>
+          );
+        })}
       </ul>
     </section>
   );

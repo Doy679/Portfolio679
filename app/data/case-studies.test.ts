@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CASE_STUDIES, caseStudyHref, getCaseStudy, nextCaseStudy } from './case-studies';
+import { PROJECT_CARDS } from './content';
 import { FEATURED } from './content';
 import { projects } from './projects';
 
@@ -59,5 +60,10 @@ describe('project copy', () => {
     for (const claim of [/100%/, /40%/, /99\.9%/, /15 hours/, /sub-1s/, /1-second/, /thousands/i]) {
       expect(text).not.toMatch(claim);
     }
+  });
+
+  it('runs in the same order as the project list on the home page', () => {
+    const listed = PROJECT_CARDS.filter((card) => card.caseStudy).map((card) => card.caseStudy);
+    expect(CASE_STUDIES.map((study) => `/projects/${study.slug}`)).toEqual(listed);
   });
 });

@@ -1,140 +1,107 @@
-'use client';
-
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { useRef, type CSSProperties } from 'react';
-import FadeIn from '../components/FadeIn';
-import LiveProjectButton from '../components/LiveProjectButton';
-import { FEATURED, type FeaturedProject, type Shot } from '../data/content';
-import { cardTargetScale } from '../lib/motion-math';
+import Link from 'next/link';
+import { PROJECT_CARDS, type ProjectCard } from '../data/content';
+import { SECTIONS } from '../data/profile';
+import Reveal from '../shell/Reveal';
+import SectionHeader from '../shell/SectionHeader';
 
-const ROUND = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px]';
+const LINK =
+  'group/link inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70 transition-colors duration-200 hover:text-mist';
 
-function ShotFrame({ shot, alt, className, sizes }: { shot: Shot; alt: string; className: string; sizes: string }) {
+function Links({ card }: { card: ProjectCard }) {
   return (
-    <div className={`relative overflow-hidden rounded-[20px] bg-[#D7E2EA]/5 sm:rounded-[50px] md:rounded-[60px] ${className}`}>
-      <Image
-        src={shot.src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        loading="lazy"
-        className="object-cover"
-        style={{ objectPosition: shot.position }}
-      />
-    </div>
+    <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      {card.caseStudy ? (
+        <Link href={card.caseStudy} aria-label={`Case study: ${card.title}`} className={LINK}>
+          Case study
+          <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />
+        </Link>
+      ) : null}
+      {card.link ? (
+        <a href={card.link} target="_blank" rel="noopener noreferrer" aria-label={`Live site: ${card.title}`} className={LINK}>
+          Live site
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+          />
+        </a>
+      ) : null}
+    </p>
   );
 }
 
-function Card({
-  project,
-  index,
-  total,
-  progress,
-}: {
-  project: FeaturedProject;
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-}) {
-  const reduced = useReducedMotion();
-  const scale = useTransform(progress, [index / total, 1], [1, cardTargetScale(index, total)]);
-
+function FeaturedCard({ card, lead }: { card: ProjectCard; lead: boolean }) {
   return (
-    // The stylesheet works out each card's offset and height limit from these two numbers.
-    <div className="project-slot" style={{ '--cards': total, '--i': index } as CSSProperties}>
-      <motion.article
-        className={`project-card relative flex flex-col gap-4 border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 pt-9 sm:gap-6 sm:p-6 sm:pt-8 md:p-8 ${ROUND}`}
-        style={{ scale: reduced ? 1 : scale, transformOrigin: 'top center' }}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-2 sm:px-3">
-          <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-            <span
-              aria-hidden="true"
-              className="font-black leading-none tabular-nums text-[#D7E2EA]"
-              style={{ fontSize: 'clamp(2.5rem, 8vw, 110px)' }}
-            >
-              {project.number}
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-light uppercase tracking-widest text-[#D7E2EA]/70 sm:text-sm">
-                {project.category}
-              </p>
-              <h3
-                className="font-medium uppercase leading-tight text-[#D7E2EA]"
-                style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
-              >
-                {project.name}
-              </h3>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2 sm:gap-3">
-            {project.caseStudy ? (
-              <LiveProjectButton
-                href={project.caseStudy}
-                label="Case Study"
-                ariaLabel={`Case study: ${project.name}`}
-                internal
-                compact
-              />
-            ) : null}
-            <LiveProjectButton href={project.link} ariaLabel={`Live project: ${project.name}`} compact />
-          </div>
+    <Reveal as="article" className={`ed-card group flex flex-col bg-ink ${lead ? 'sm:col-span-2 lg:flex-row' : ''}`}>
+      <div className={`relative overflow-hidden bg-mist/5 ${lead ? 'aspect-[16/10] lg:aspect-auto lg:min-h-[22rem] lg:w-[58%]' : 'aspect-[16/10]'}`}>
+        <Image
+          src={card.image.src}
+          alt={`${card.title} website`}
+          fill
+          sizes={lead ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 640px) 45vw, 100vw'}
+          className="ed-shot object-cover"
+          style={{ objectPosition: card.image.position }}
+        />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-4 p-5 sm:p-6 lg:p-8">
+        <p className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">
+          <span className="tabular-nums text-mist/80">{card.number}</span>
+          <span className="truncate">{card.category}</span>
+        </p>
+        <h3 className={`font-semibold leading-[1.05] tracking-tight text-mist ${lead ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'}`}>
+          {card.title}
+        </h3>
+        <p className="line-clamp-3 text-[15px] font-light leading-relaxed text-mist/65">{card.description}</p>
+        {card.badges.length ? (
+          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/40 sm:text-[11px]">
+            {card.badges.slice(0, 4).map((badge) => (
+              <li key={badge}>{badge}</li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="mt-auto border-t border-mist/10 pt-4">
+          <Links card={card} />
         </div>
-
-        {/* Phones: the main view on top at full width, the two smaller views side by side under it,
-            so each screenshot keeps roughly its own shape. Wider screens: two stacked on the left, main on the right.
-            The block has a preferred size but may shrink, so the card always fits a short screen. */}
-        <div className="project-shots flex min-h-0 shrink flex-col gap-3 sm:flex-row sm:gap-4">
-          <div className="project-shots-pair order-last flex min-h-0 flex-[1_1_0%] gap-3 sm:order-none sm:w-[40%] sm:flex-none sm:flex-col sm:gap-4">
-            <ShotFrame
-              shot={project.images[0]}
-              alt={`${project.name}, first view`}
-              className="min-h-0 min-w-0 flex-[1_1_0%] sm:flex-[13_1_0%]"
-              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 40vw, 45vw"
-            />
-            <ShotFrame
-              shot={project.images[1]}
-              alt={`${project.name}, second view`}
-              className="min-h-0 min-w-0 flex-[1_1_0%] sm:flex-[18_1_0%]"
-              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 40vw, 45vw"
-            />
-          </div>
-          <ShotFrame
-            shot={project.images[2]}
-            alt={`${project.name}, main view`}
-            className="project-shots-main min-h-0 flex-[2_1_0%] sm:w-[60%] sm:flex-none"
-            sizes="(min-width: 1024px) 54vw, (min-width: 640px) 60vw, 90vw"
-          />
-        </div>
-      </motion.article>
-    </div>
+      </div>
+    </Reveal>
   );
 }
 
 export default function Projects() {
-  const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start start', 'end end'] });
+  const featured = PROJECT_CARDS.filter((card) => card.featured);
+  const rest = PROJECT_CARDS.filter((card) => !card.featured);
 
   return (
-    <section
-      id="projects"
-      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 pb-10 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
-    >
-      <FadeIn
-        as="h2"
-        y={40}
-        className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16 md:mb-20"
-        style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
-      >
-        Projects
-      </FadeIn>
+    <section id="projects" aria-label="Projects" className="py-16 sm:py-20">
+      <SectionHeader section={SECTIONS[1]} note={`${PROJECT_CARDS.length} projects`} />
 
-      <div ref={listRef} className="mx-auto max-w-[1400px]">
-        {FEATURED.map((project, index) => (
-          <Card key={project.name} project={project} index={index} total={FEATURED.length} progress={scrollYProgress} />
+      {/* A hairline grid: the gaps between cards show the line colour underneath. */}
+      <div className="mt-8 grid gap-px border border-mist/10 bg-mist/10 sm:grid-cols-2">
+        {featured.map((card, index) => (
+          <FeaturedCard key={card.title} card={card} lead={index === 0} />
         ))}
       </div>
+
+      <h3 className="mt-14 font-mono text-[11px] uppercase tracking-[0.2em] text-mist/50 sm:text-xs">More work</h3>
+      <ul className="mt-4 border-t border-mist/10">
+        {rest.map((card) => (
+          <Reveal
+            as="li"
+            key={card.title}
+            className="ed-row group grid gap-x-6 gap-y-2 border-b border-mist/10 py-5 md:grid-cols-[3rem_minmax(0,1fr)_auto] md:items-center"
+          >
+            <span className="font-mono text-[11px] tabular-nums tracking-[0.18em] text-mist/50">{card.number}</span>
+            <div className="min-w-0">
+              <p className="ed-row-title text-xl font-semibold tracking-tight text-mist sm:text-2xl">{card.title}</p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/45 sm:text-[11px]">
+                {card.category}
+              </p>
+            </div>
+            <Links card={card} />
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }

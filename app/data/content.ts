@@ -1,19 +1,7 @@
-import { caseStudyHref } from './case-studies';
+import { caseStudyHref, FEATURED_TITLES, ORDERED_PROJECTS } from './case-studies';
 import { projects } from './projects';
 
-export const NAV = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export const RESUME_HREF = '/cv.pdf';
-
-export const TAGLINE = 'a frontend developer driven by crafting fast and unforgettable web experiences';
-
-export const ABOUT_TEXT =
-  "With a degree in information technology and a deep curiosity for the web, I focus on responsive interfaces, smooth interactions, and user experience. I truly enjoy bridging great design with solid engineering to build products that solve real problems. Let's build something incredible together!";
 
 export const SERVICES = [
   {
@@ -46,14 +34,13 @@ export const SERVICES = [
     description:
       'Complete products with authentication, databases, and dashboards, from booking systems to storefronts and internal tools.',
   },
+  {
+    number: '06',
+    name: 'Hosting & Site Maintenance',
+    description:
+      'cPanel and DNS setup, SSL, email troubleshooting, backups, and ongoing WordPress upkeep, so a site stays online and current after launch.',
+  },
 ];
-
-/** Every project, for the moving gallery. Each tile links to the live site. */
-export const MARQUEE_IMAGES = projects.map((project) => ({
-  src: project.image,
-  title: project.title,
-  href: project.link,
-}));
 
 export interface Shot {
   src: string;
@@ -101,9 +88,10 @@ const FEATURED_SHOTS: Record<string, [Shot, Shot, Shot]> = {
   ],
 };
 
-export const FEATURED: FeaturedProject[] = Object.entries(FEATURED_SHOTS).map(([title, images], index) => {
+export const FEATURED: FeaturedProject[] = FEATURED_TITLES.map((title, index) => {
   const project = projects.find((item) => item.title === title);
-  if (!project) throw new Error(`Featured project not found: ${title}`);
+  const images = FEATURED_SHOTS[title];
+  if (!project || !images) throw new Error(`Featured project not found: ${title}`);
   return {
     number: String(index + 1).padStart(2, '0'),
     category: project.category ?? 'Website',
@@ -113,3 +101,29 @@ export const FEATURED: FeaturedProject[] = Object.entries(FEATURED_SHOTS).map(([
     images,
   };
 });
+
+export interface ProjectCard {
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  image: Shot;
+  badges: string[];
+  link?: string;
+  caseStudy?: string;
+  /** Shown as a large card with its screenshot; the rest are listed as rows. */
+  featured: boolean;
+}
+
+/** Every project for the Projects section: the featured ones first, then the rest. */
+export const PROJECT_CARDS: ProjectCard[] = ORDERED_PROJECTS.map((project, index) => ({
+  number: String(index + 1).padStart(2, '0'),
+  title: project.title,
+  category: project.category ?? 'Website',
+  description: project.description,
+  image: FEATURED_SHOTS[project.title]?.[2] ?? { src: project.image, position: 'center top' },
+  badges: project.badges ?? [],
+  link: project.link,
+  caseStudy: caseStudyHref(project.title),
+  featured: FEATURED_TITLES.includes(project.title),
+}));

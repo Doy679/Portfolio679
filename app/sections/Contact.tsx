@@ -1,24 +1,17 @@
 'use client';
 
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 import { sendEmail } from '../actions';
-import FadeIn from '../components/FadeIn';
-import LiveProjectButton from '../components/LiveProjectButton';
 import { siteConfig } from '../config/site';
 import { RESUME_HREF } from '../data/content';
+import { PROFILE, SECTIONS } from '../data/profile';
 import { validateContactForm, type ContactFormData } from '../lib/validation';
+import Reveal from '../shell/Reveal';
+import SectionHeader from '../shell/SectionHeader';
 
 type Errors = Partial<Record<keyof ContactFormData, string>>;
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success' | 'error'; message: string };
-
-const SOCIALS = [
-  { href: siteConfig.links.facebook, label: 'Facebook', Icon: FaFacebookF },
-  { href: 'https://www.instagram.com/ron.gzls/', label: 'Instagram', Icon: FaInstagram },
-  { href: siteConfig.links.linkedin, label: 'LinkedIn', Icon: FaLinkedinIn },
-  { href: siteConfig.links.github, label: 'GitHub', Icon: FaGithub },
-];
 
 const FIELDS: { name: keyof ContactFormData; label: string; type: 'text' | 'email' | 'textarea'; autoComplete?: string }[] = [
   { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name' },
@@ -27,8 +20,14 @@ const FIELDS: { name: keyof ContactFormData; label: string; type: 'text' | 'emai
   { name: 'message', label: 'Message', type: 'textarea' },
 ];
 
+const DETAILS = [
+  { label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+  { label: 'Phone', value: '+63 985 906 5880', href: 'tel:+639859065880' },
+  { label: 'Based in', value: PROFILE.location },
+];
+
 const INPUT =
-  'w-full rounded-2xl border bg-[#D7E2EA]/5 px-5 py-4 text-base text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 transition-colors duration-200 focus:border-[#D7E2EA] focus:outline-none';
+  'w-full border bg-transparent px-4 py-3.5 text-base text-mist placeholder:text-mist/35 transition-colors duration-200 focus:border-mist focus:outline-none';
 
 export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
@@ -87,60 +86,50 @@ export default function Contact() {
   const sending = status.kind === 'sending';
 
   return (
-    <section id="contact" className="bg-[#0C0C0C] px-5 pb-20 pt-24 sm:px-8 sm:pt-32 md:px-10 md:pb-28 md:pt-40">
-      <FadeIn
-        as="h2"
-        y={40}
-        className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16 md:mb-20"
-        style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
-      >
-        Contact
-      </FadeIn>
+    <section id="contact" aria-label="Contact" className="py-16 sm:py-20">
+      <SectionHeader section={SECTIONS[5]} note={PROFILE.availability} />
 
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <FadeIn className="flex flex-col gap-8">
-          <p className="max-w-md font-light leading-relaxed text-[#D7E2EA]/80" style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}>
+      <div className="mt-10 grid gap-x-16 gap-y-12 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <Reveal className="ed-name-box min-w-0">
+          <h3 className="font-semibold leading-[0.95] tracking-[-0.04em] text-mist" style={{ fontSize: 'clamp(2.5rem, 15cqw, 5.5rem)' }}>
+            Let’s build <span className="text-mist/30">something.</span>
+          </h3>
+          <p className="mt-6 max-w-[30rem] text-base font-light leading-relaxed text-mist/70 sm:text-lg">
             Have a project in mind, or a role you think I would fit? Send a message and I will reply as soon as I can.
           </p>
-          <ul className="flex list-none flex-col gap-4 text-[#D7E2EA]">
-            <li className="flex items-center gap-4">
-              <Mail aria-hidden="true" className="size-5 shrink-0" />
-              <a href={`mailto:${siteConfig.contact.email}`} className="break-all transition-opacity duration-200 hover:opacity-70">
-                {siteConfig.contact.email}
-              </a>
-            </li>
-            <li className="flex items-center gap-4">
-              <Phone aria-hidden="true" className="size-5 shrink-0" />
-              <a href="tel:+639859065880" className="transition-opacity duration-200 hover:opacity-70">
-                +63 985 906 5880
-              </a>
-            </li>
-            <li className="flex items-center gap-4">
-              <MapPin aria-hidden="true" className="size-5 shrink-0" />
-              <span>Tingub, Mandaue City</span>
-            </li>
-          </ul>
-          <ul className="flex list-none flex-wrap gap-3">
-            {SOCIALS.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex size-12 items-center justify-center rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10"
-                >
-                  <Icon aria-hidden="true" className="size-4" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div>
-            <LiveProjectButton href={RESUME_HREF} label="Resume" />
-          </div>
-        </FadeIn>
 
-        <FadeIn delay={0.1}>
+          <dl className="mt-9 border-t border-mist/10">
+            {DETAILS.map((detail) => (
+              <div key={detail.label} className="grid items-baseline gap-1 border-b border-mist/10 py-3.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">{detail.label}</dt>
+                <dd className="min-w-0 text-[15px] text-mist sm:text-base">
+                  {detail.href ? (
+                    <a href={detail.href} className="break-words underline-offset-4 transition-colors duration-200 hover:underline">
+                      {detail.value}
+                    </a>
+                  ) : (
+                    detail.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <a
+            href={RESUME_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 inline-flex h-12 items-center gap-3 border border-mist/25 px-6 text-[15px] font-medium tracking-tight text-mist transition-colors duration-200 hover:border-mist/70"
+          >
+            Resume
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </Reveal>
+
+        <Reveal delay={0.08}>
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             {FIELDS.map((field) => {
               const error = errors[field.name];
@@ -150,11 +139,11 @@ export default function Contact() {
                 required: true,
                 'aria-invalid': error ? true : undefined,
                 'aria-describedby': error ? `contact-${field.name}-error` : undefined,
-                className: `${INPUT} ${error ? 'border-[#FF8A8A]' : 'border-[#D7E2EA]/25'}`,
+                className: `${INPUT} ${error ? 'border-[#FF8A8A]' : 'border-mist/20'}`,
               };
               return (
                 <div key={field.name} className="flex flex-col gap-2">
-                  <label htmlFor={shared.id} className="text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/70 sm:text-sm">
+                  <label htmlFor={shared.id} className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist/60">
                     {field.label}
                   </label>
                   {field.type === 'textarea' ? (
@@ -171,18 +160,14 @@ export default function Contact() {
               );
             })}
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
               <button
                 type="submit"
                 disabled={sending}
-                className="rounded-full px-8 py-3 text-xs font-medium uppercase tracking-widest text-white transition-[filter,opacity] duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base"
-                style={{
-                  background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
-                  // The white ring is a shadow, not an outline, so the keyboard focus outline stays visible.
-                  boxShadow: '0 0 0 2px #FFFFFF inset, 0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset',
-                }}
+                className="group inline-flex h-12 items-center gap-3 bg-mist px-6 text-[15px] font-medium tracking-tight text-ink transition-colors duration-200 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {sending ? 'Sending…' : 'Send Message'}
+                {sending ? 'Sending…' : 'Send message'}
+                <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
               <p
                 role="status"
@@ -193,7 +178,7 @@ export default function Contact() {
               </p>
             </div>
           </form>
-        </FadeIn>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,7 +1,8 @@
 'use client';
 
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { FaFacebook, FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { RESUME_HREF } from '../data/content';
 import { PROFILE, SECTIONS } from '../data/profile';
@@ -14,9 +15,10 @@ const SOCIALS = [
 ];
 
 /** Which section is under the reading line, kept up to date while scrolling. */
-function useActiveSection(): number {
-  const [active, setActive] = useState(0);
+function useActiveSection(enabled: boolean, fallback: number): number {
+  const [active, setActive] = useState(enabled ? 0 : fallback);
   useEffect(() => {
+    if (!enabled) return;
     let raf = 0;
     const measure = () => {
       raf = 0;
@@ -35,8 +37,13 @@ function useActiveSection(): number {
       window.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
     };
-  }, []);
+  }, [enabled]);
   return active;
+}
+
+/** On the home page a section link is a plain jump; from any other page it goes home first. */
+function SectionLink({ home, id, ...rest }: { home: boolean; id: string } & Omit<ComponentProps<'a'>, 'href'>) {
+  return home ? <a href={`#${id}`} {...rest} /> : <Link href={`/#${id}`} {...rest} />;
 }
 
 /** Cebu's time, filled in after load so the server and browser never disagree. */
@@ -106,8 +113,9 @@ function ResumeLink({ className = '' }: { className?: string }) {
   );
 }
 
-export default function SiteNav() {
-  const active = useActiveSection();
+/** `home` is false on pages other than the home page, where `current` names the section they belong to. */
+export default function SiteNav({ home = true, current = 'overview' }: { home?: boolean; current?: string }) {
+  const active = useActiveSection(home, Math.max(0, SECTIONS.findIndex((section) => section.id === current)));
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -140,33 +148,34 @@ export default function SiteNav() {
     <>
       {/* Large screens: a fixed sidebar. */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[17rem] flex-col border-r border-mist/10 bg-ink px-7 py-8 lg:flex">
-        <a href="#overview" className="block">
+        <SectionLink home={home} id="overview" className="block">
           <span className="block text-xl font-semibold leading-tight tracking-tight text-mist">{PROFILE.shortName}</span>
           <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">
             {PROFILE.sidebarRole}
           </span>
-        </a>
+        </SectionLink>
 
         <nav aria-label="Sections" className="my-auto py-8">
           <ol className="flex flex-col">
             {SECTIONS.map((section, index) => {
-              const current = index === active;
+              const isCurrent = index === active;
               return (
                 <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    aria-current={current ? 'location' : undefined}
-                    className={`group flex items-center gap-3 py-2.5 transition-colors duration-300 ${current ? 'text-mist' : 'text-mist/45 hover:text-mist/80'}`}
+                  <SectionLink
+                    home={home}
+                    id={section.id}
+                    aria-current={isCurrent ? 'location' : undefined}
+                    className={`group flex items-center gap-3 py-2.5 transition-colors duration-300 ${isCurrent ? 'text-mist' : 'text-mist/45 hover:text-mist/80'}`}
                   >
                     {/* The marker grows instead of the row changing size, so nothing shifts. */}
                     <span aria-hidden="true" className="flex w-10 items-center">
                       <span
-                        className={`h-px origin-left bg-current transition-transform duration-300 ease-out ${current ? 'w-10 scale-x-100' : 'w-10 scale-x-[0.45] group-hover:scale-x-75'}`}
+                        className={`h-px origin-left bg-current transition-transform duration-300 ease-out ${isCurrent ? 'w-10 scale-x-100' : 'w-10 scale-x-[0.45] group-hover:scale-x-75'}`}
                       />
                     </span>
                     <span className="font-mono text-[11px] tabular-nums tracking-[0.18em]">{section.number}</span>
                     <span className="text-[15px] font-medium tracking-tight">{section.label}</span>
-                  </a>
+                  </SectionLink>
                 </li>
               );
             })}
@@ -187,9 +196,9 @@ export default function SiteNav() {
 
       {/* Smaller screens: a top bar and a full-screen menu. */}
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-mist/10 bg-ink/85 px-5 backdrop-blur-md sm:px-8 lg:hidden">
-        <a href="#overview" className="text-base font-semibold tracking-tight text-mist">
+        <SectionLink home={home} id="overview" className="text-base font-semibold tracking-tight text-mist">
           {PROFILE.shortName}
-        </a>
+        </SectionLink>
         <button
           ref={toggleRef}
           type="button"
@@ -212,16 +221,17 @@ export default function SiteNav() {
           <ol>
             {SECTIONS.map((section, index) => (
               <li key={section.id} className="border-b border-mist/10">
-                <a
+                <SectionLink
+                  home={home}
+                  id={section.id}
                   ref={index === 0 ? firstLinkRef : undefined}
-                  href={`#${section.id}`}
                   aria-current={index === active ? 'location' : undefined}
                   onClick={() => setOpen(false)}
                   className={`flex items-baseline gap-4 py-4 ${index === active ? 'text-mist' : 'text-mist/60'}`}
                 >
                   <span className="font-mono text-xs tabular-nums tracking-[0.18em]">{section.number}</span>
                   <span className="text-3xl font-semibold tracking-tight">{section.label}</span>
-                </a>
+                </SectionLink>
               </li>
             ))}
           </ol>

@@ -36,141 +36,9 @@ body {
   }
 }
 
-.hero-heading {
-  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
 :focus-visible {
   outline: 2px solid #D7E2EA;
   outline-offset: 3px;
-}
-
-/* Marquee rows. Each row shows its tiles three times. One "set" is n tiles plus
-   n gaps, and a row rests one set to the left so there is artwork on both
-   sides. The script then drives --x; without it (reduced motion) rows stay put. */
-.marquee-row {
-  --tile: clamp(220px, 58vw, 420px);
-  --gap: 0.75rem;
-  --x: calc(var(--n) * (var(--tile) + var(--gap)) * -1);
-  display: flex;
-  gap: var(--gap);
-  width: max-content;
-  transform: translate3d(var(--x), 0, 0);
-  will-change: transform;
-}
-
-.marquee-tile {
-  width: var(--tile);
-  aspect-ratio: 420 / 270;
-  flex: none;
-}
-
-/* Reduced motion: no moving rows. Show each project once in a still grid, so
-   every tile can be reached. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-row {
-    --tile: min(420px, calc(50vw - 1.5rem));
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-inline: 1rem;
-    transform: none;
-    will-change: auto;
-  }
-  .marquee-tile[aria-hidden='true'] {
-    display: none;
-  }
-}
-
-/* Hero: fill the visible viewport, including on phones whose toolbars resize it. */
-.hero {
-  height: 100svh;
-  min-height: 420px;
-}
-
-/* The portrait keeps the spec's widths but is also capped by the viewport's
-   width and height (0.8427 is the photo's width / height), so it always fits. */
-.hero-portrait {
-  width: min(400px, 92vw, calc(62svh * 0.8427));
-}
-@media (min-width: 640px) {
-  .hero-portrait {
-    width: min(500px, calc(70svh * 0.8427));
-  }
-}
-@media (min-width: 768px) {
-  .hero-portrait {
-    width: min(600px, calc(76svh * 0.8427));
-  }
-}
-@media (min-width: 1024px) {
-  .hero-portrait {
-    width: min(clamp(640px, 78vh, 46vw), calc(88svh * 0.8427));
-  }
-}
-
-/* Stacking project cards. Each slot sticks below the top of the screen and the
-   card inside is never taller than what is left of the visible viewport, so it
-   cannot be clipped on a short screen. The component sets --cards (how many)
-   and --i (which one); each card sits --stagger below the one before it. */
-.project-slot {
-  --stick: 6rem;
-  /* Declared defaults rather than var() fallbacks: the CSS build was observed
-     to replace a whole var() with its fallback. */
-  --cards: 3;
-  --i: 0;
-  --stagger: 28px;
-  /* Room the staggered cards need, plus a little breathing space. */
-  --stack: calc((var(--cards) - 1) * var(--stagger) + 16px);
-  position: sticky;
-  top: var(--stick);
-  height: 85svh;
-}
-@media (min-width: 768px) {
-  .project-slot {
-    --stick: 8rem;
-  }
-}
-@media (max-height: 600px) {
-  .project-slot {
-    /* Short screens: stack tighter so the screenshots keep their height. */
-    --stick: 1rem;
-    --stagger: 10px;
-    height: 100svh;
-  }
-}
-/* The screenshots block inside a card. */
-.project-shots {
-  /* Phones: 76px is everything beside the block (page padding, card border and
-     padding), so this keeps the screenshots close to their own 16:10 shape. */
-  height: calc((100vw - 76px) * 0.92);
-}
-@media (min-width: 640px) {
-  .project-shots {
-    height: clamp(302px, calc(38vw + 12px), 586px);
-  }
-}
-/* Short, wide screens (a phone on its side): all three views in one row, so
-   none of them is squeezed into a thin strip. */
-@media (min-width: 640px) and (max-height: 600px) {
-  .project-shots-pair {
-    flex-direction: row;
-    width: 62%;
-  }
-  .project-shots-pair > * {
-    flex: 1 1 0%;
-  }
-  .project-shots-main {
-    width: 38%;
-  }
-}
-.project-card {
-  top: calc(var(--i) * var(--stagger));
-  max-height: calc(100svh - var(--stick) - var(--stack));
 }
 
 /* ---- Editorial layout -------------------------------------------------- */
@@ -254,5 +122,73 @@ body {
   }
   .ed-sweep {
     display: none;
+  }
+}
+
+/* Content fades up the first time it is scrolled into view. Without scripts,
+   or with reduced motion, it is simply there. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ed-reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .ed-reveal[data-in] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Project screenshots sit in greyscale like the portrait and wake up on hover. */
+.ed-shot {
+  filter: grayscale(1) contrast(1.05) brightness(0.9);
+  transition:
+    filter 0.5s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-card:hover .ed-shot,
+.ed-card:focus-within .ed-shot {
+  filter: none;
+  transform: scale(1.03);
+}
+.ed-row-title {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-row:hover .ed-row-title {
+  transform: translate3d(6px, 0, 0);
+}
+
+/* Service cards: the accent line draws in and the icon lifts. */
+.ed-service-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-service:hover .ed-service-line {
+  transform: scaleX(1);
+}
+.ed-service-icon {
+  transition:
+    color 0.3s ease,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-service:hover .ed-service-icon {
+  color: rgba(215, 226, 234, 0.85);
+  transform: translate3d(0, -4px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-shot,
+  .ed-row-title,
+  .ed-service-line,
+  .ed-service-icon {
+    transition: none;
+  }
+  .ed-card:hover .ed-shot,
+  .ed-card:focus-within .ed-shot {
+    transform: none;
   }
 }

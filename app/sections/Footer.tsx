@@ -1,14 +1,23 @@
+import Link from 'next/link';
 import { siteConfig } from '../config/site';
 
-export default function Footer() {
+/** `topHref` is "#overview" on the home page and "/" elsewhere. */
+export default function Footer({ topHref = '#overview' }: { topHref?: string }) {
+  const className = 'transition-colors duration-200 hover:text-mist';
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D7E2EA]/15 bg-[#0C0C0C] px-6 py-6 text-xs uppercase tracking-widest text-[#D7E2EA]/60 sm:text-sm md:px-10">
+    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-mist/10 py-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">
       <p>
         © {new Date().getFullYear()} {siteConfig.name}
       </p>
-      <a href="#home" className="transition-opacity duration-200 hover:opacity-70">
-        Back to top
-      </a>
+      {topHref.startsWith('#') ? (
+        <a href={topHref} className={className}>
+          Back to top
+        </a>
+      ) : (
+        <Link href={topHref} className={className}>
+          Back to home
+        </Link>
+      )}
     </footer>
   );
 }
