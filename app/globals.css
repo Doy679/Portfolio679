@@ -46,9 +46,11 @@
   --color-hi: #000000;
   --color-bad: #B42318;
   --color-good: #146C43;
-  --studio-top: #E9ECF0;
-  --studio-bottom: #D5DAE0;
-  --studio-light: rgba(255, 255, 255, 0.95);
+  /* A mid-grey paper backdrop, not a near-white one: the photo's soft, shadowed
+     edges (one ear especially) sit quietly against it instead of standing out. */
+  --studio-top: #DEE2E7;
+  --studio-bottom: #C2C8CF;
+  --studio-light: rgba(255, 255, 255, 0.8);
   --sweep: rgba(255, 255, 255, 0.55);
   --shot-brightness: 1;
 }
