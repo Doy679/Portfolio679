@@ -4,6 +4,7 @@ import ContactButton from '../components/ContactButton';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import { ABOUT_TEXT, RESUME_HREF } from '../data/content';
+import AboutBackdrop from './AboutBackdrop';
 
 const DECOR = [
   {
@@ -49,7 +50,8 @@ export default function About() {
       className="relative flex min-h-screen items-center justify-center px-5 pb-52 pt-40 sm:px-8 sm:pb-64 sm:pt-52 md:px-10 md:pb-80 md:pt-64 xl:py-24"
       style={{ overflowX: 'clip' }}
     >
-      {DECOR.map((item) => (
+      <AboutBackdrop />
+      {DECOR.map((item, index) => (
         <FadeIn
           key={item.src}
           aria-hidden
@@ -59,7 +61,14 @@ export default function About() {
           duration={0.9}
           className={`pointer-events-none absolute ${item.className}`}
         >
-          <Image src={item.src} alt="" width={item.width} height={item.height} className="h-auto w-full" />
+          <Image
+            src={item.src}
+            alt=""
+            width={item.width}
+            height={item.height}
+            className="about-float h-auto w-full"
+            style={{ animationDuration: `${6 + index * 1.3}s`, animationDelay: `${index * -1.7}s` }}
+          />
         </FadeIn>
       ))}
 
