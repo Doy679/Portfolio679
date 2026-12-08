@@ -194,12 +194,12 @@ export default function SiteNav({ home = true, current = 'overview' }: { home?: 
 
         <div className="flex flex-col gap-4 border-t border-line pt-6">
           <Availability />
+          <Socials className="-ml-2.5" />
           <div className="flex items-center justify-between">
-            <Socials className="-ml-2.5" />
             <ResumeLink />
+            <ThemeButton labelled />
           </div>
-          <div className="flex flex-col gap-4 border-t border-line pt-4">
-            <ThemeSwitch />
+          <div className="border-t border-line pt-4">
             <LocalTime />
           </div>
         </div>

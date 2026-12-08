@@ -69,7 +69,7 @@ const OPTIONS = [
   { theme: 'light', label: 'Light', Icon: Sun },
 ] as const;
 
-/** Two cells, Dark and Light, for the sidebar and the mobile menu. */
+/** Two cells, Dark and Light, for the mobile menu. */
 export function ThemeSwitch({ className = '' }: { className?: string }) {
   const theme = useTheme();
   return (
@@ -91,19 +91,29 @@ export function ThemeSwitch({ className = '' }: { className?: string }) {
   );
 }
 
-/** One compact button for the mobile top bar. */
-export function ThemeButton({ className = '' }: { className?: string }) {
+/**
+ * One button that names the theme it switches to: icon only for the mobile top
+ * bar, or a small bordered "Light" / "Dark" button for the sidebar. Both
+ * choices are rendered and CSS shows the right one, so it is correct on first paint.
+ */
+export function ThemeButton({ labelled = false, className = '' }: { labelled?: boolean; className?: string }) {
   const theme = useTheme();
   const next = otherTheme(theme);
+  const shape = labelled
+    ? 'h-8 border border-edge px-2.5 font-mono text-[11px] uppercase tracking-[0.18em] hover:border-mist'
+    : 'size-10 justify-center';
   return (
     <button
       type="button"
       aria-label={`Switch to ${next} theme`}
       onClick={() => choose(next)}
-      className={`ed-press flex size-10 items-center justify-center text-soft hover:text-mist ${className}`}
+      className={`ed-press flex items-center text-soft hover:text-mist ${shape} ${className}`}
     >
-      {OPTIONS.map(({ theme: option, Icon }) => (
-        <Icon key={option} aria-hidden="true" data-opt={option} strokeWidth={1.5} className="ed-theme-icon size-[18px]" />
+      {OPTIONS.map(({ theme: option, label, Icon }) => (
+        <span key={option} data-opt={option} className="ed-theme-icon flex items-center gap-2">
+          <Icon aria-hidden="true" strokeWidth={1.5} className={labelled ? 'size-3.5' : 'size-[18px]'} />
+          {labelled ? label : null}
+        </span>
       ))}
     </button>
   );

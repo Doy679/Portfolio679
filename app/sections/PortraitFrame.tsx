@@ -72,7 +72,6 @@ export default function PortraitFrame() {
             />
           </div>
           <div aria-hidden="true" className="ed-sweep pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="pointer-events-none ed-fade absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink to-transparent" />
         </div>
 
         <div aria-hidden="true" className="ed-hairline h-px" />

@@ -195,11 +195,6 @@ body {
 .ed-studio:hover .ed-photo img {
   filter: grayscale(0.25) contrast(1.06) brightness(1.08);
 }
-/* The photo melts into the page at its foot; on paper a lighter touch keeps the suit. */
-:root[data-theme='light'] .ed-fade {
-  height: 16%;
-  opacity: 0.85;
-}
 /* A band of light that crosses the frame once when the pointer arrives. */
 .ed-sweep {
   background: linear-gradient(105deg, transparent 40%, var(--sweep) 50%, transparent 60%);
