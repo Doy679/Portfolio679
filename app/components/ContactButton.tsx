@@ -5,7 +5,16 @@ import { portraitBus } from '../portrait/bus';
 import Magnet from './Magnet';
 
 /** The gradient "Contact Me" pill. It jumps to the contact section and tells the portrait when it is hovered or pressed. */
-export default function ContactButton({ label = 'Contact Me', className = '' }: { label?: string; className?: string }) {
+export default function ContactButton({
+  label = 'Contact Me',
+  className = '',
+  href = '#contact',
+}: {
+  label?: string;
+  className?: string;
+  /** Pages other than the home page pass "/#contact". */
+  href?: string;
+}) {
   const signal = (mode: ContactMode) => (event: { currentTarget: HTMLElement }) => {
     const rect = event.currentTarget.getBoundingClientRect();
     portraitBus.emit({ mode, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
@@ -14,7 +23,7 @@ export default function ContactButton({ label = 'Contact Me', className = '' }: 
   return (
     <Magnet className={className}>
       <a
-        href="#contact"
+        href={href}
         onPointerEnter={signal('hover')}
         onPointerLeave={signal('none')}
         onPointerDown={signal('press')}

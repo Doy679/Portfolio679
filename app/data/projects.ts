@@ -8,7 +8,7 @@ export interface Project {
     badges?: string[];
     link?: string;
     impact?: string;
-    category?: "Frontend / UI" | "Full-Stack" | "Tools / Utilities";
+    category?: "Frontend / UI" | "Full-Stack" | "Tools / Utilities" | "Web Design & Development";
     problem?: string;
     solution?: string;
     contributions?: string[];
@@ -20,12 +20,21 @@ export const projects: Project[] = [
         description: "The website of Capital Home Mortgage, a mortgage lender offering purchase, refinance, and construction loan programs.",
         image: "/projects/capital-home-mortgage.jpg",
         link: "https://capitalhomemortgage.com/",
+        badges: ["WordPress", "Elementor", "UI & Layout", "Maintenance"],
+        category: "Web Design & Development",
+        solution: "I work on the site in WordPress with Elementor: building and updating pages, improving the interface and page layouts, and keeping the site maintained.",
+        contributions: [
+            "WordPress and Elementor development.",
+            "UI and layout enhancements across the site's pages.",
+            "Ongoing site maintenance."
+        ]
     },
     {
         title: "Red River Modular Homes",
         description: "The website of Red River Modular and Manufactured Homes, a Texas dealer of new manufactured and modular homes.",
         image: "/projects/red-river-modular-homes.jpg",
         link: "https://redrivermodularhomes.com/",
+        category: "Web Design & Development",
     },
     {
         title: "Byahero Motors E-Vehicle",
@@ -65,14 +74,14 @@ export const projects: Project[] = [
         image: "/GraphicMate.webp",
         badges: ["Next.js", "React", "Tailwind CSS", "Enterprise System", "Authentication", "Workflow Automation"],
         link: "https://graphicmate.southdream.net/login",
-        impact: "Streamlined sublimation printing schedules and apparel manufacturing logs, enabling real-time production tracking with 99.9% uptime.",
+        impact: "Streamlined sublimation printing schedules and apparel manufacturing logs, giving staff real-time production tracking across departments.",
         category: "Full-Stack",
         problem: "Sublimation printing shops and apparel manufacturing plants often struggle to track production statuses, coordinate order queues, and maintain print logs across multiple departments.",
         solution: "Built a secure, real-time enterprise management system featuring role-based authentication, interactive status queues, and centralized manufacturing log databases.",
         contributions: [
             "Designed and built the secure authentication gates for administrative and floor staff.",
             "Implemented the real-time production logging interfaces and responsive tracking dashboards.",
-            "Optimized state management to support fast-updating queues with a target of 99.9% uptime."
+            "Optimized state management so fast-updating production queues stay responsive."
         ]
     },
     {
@@ -93,66 +102,66 @@ export const projects: Project[] = [
     },
     {
         title: "Brisasolei",
-        description: "A high-performance resort booking platform engineered for seamless guest experiences. It features a fully responsive design and real-time availability checks.",
+        description: "A resort booking site built around a smooth guest experience, with a fully responsive design and a room availability search.",
         image: "/Brisasolei.webp",
         badges: ["Next.js", "React", "Tailwind CSS", "GSAP"],
         link: "https://brisasolei.netlify.app/",
-        impact: "Engineered a custom reservation flow that reduced booking drop-off rates and improved mobile conversion by 40%.",
+        impact: "Built a custom reservation flow designed to make booking simpler, especially on phones.",
         category: "Frontend / UI",
         problem: "Resort booking systems are often cluttered and confusing, leading to high abandonment rates when guests attempt reservation checkouts on mobile screens.",
         solution: "Engineered a minimalist, multi-step booking wizard using React states, styled with Tailwind CSS, and polished with smooth GSAP transition cues.",
         contributions: [
             "Built the reactive room search and availability-checking interfaces.",
             "Integrated Lenis smooth scroll and custom GSAP slide animations for a premium app feel.",
-            "Simplified checkout inputs, contributing to a 40% increase in mobile reservation checkouts."
+            "Simplified the checkout inputs so a reservation takes fewer steps on a phone."
         ]
     },
     {
         title: "Federation Cooperatives",
-        description: "A centralized administrative dashboard and public portal for a major federation. It automates reporting and simplifies record management.",
+        description: "A centralized administrative dashboard and public portal for a cooperative federation. It automates reporting and simplifies record management.",
         image: "/FonusCebu.webp",
         badges: ["HTML5", "CSS3", "JavaScript", "UI/UX"],
         link: "https://fonuscebu.vercel.app/",
-        impact: "Consolidated multiple disparate workflows into a single dashboard, saving the administrative team over 15 hours per week in manual entry.",
+        impact: "Brought several separate workflows into a single dashboard, cutting down repeated manual entry for the administrative team.",
         category: "Frontend / UI",
         problem: "Federated cooperative administrations struggle with fragmented communication and time-consuming manual report sheets compiled across different branches.",
         solution: "Created a central intranet dashboard and public hub that automates report aggregation and organizes administrative directory logs.",
         contributions: [
             "Developed responsive directory listings and admin login interfaces.",
             "Automated reporting components that consolidate branch metrics in one location.",
-            "Improved operational workflow speeds, saving staff more than 15 hours of manual entries weekly."
+            "Reduced repeated manual entry by bringing branch reports into one place."
         ]
     },
     {
         title: "Grading System for SHS",
-        description: "A complex academic management system designed to handle thousands of student profiles and automate weighted grade calculations.",
+        description: "An academic management system that stores student profiles and automates weighted grade calculations.",
         image: "/Grading%20System.png",
         badges: ["Angular", "Node.js", "MySQL", "Scalable UI"],
         link: "https://capstone-grading-system.vercel.app/account/login",
-        impact: "Architected a scalable database and UI capable of processing official academic reports with 100% accuracy, replacing legacy manual systems.",
+        impact: "Designed the database and interface to produce grade reports consistently, replacing manual computation.",
         category: "Full-Stack",
         problem: "Senior high school coordinators face massive delays and computation errors when compiling student performance stats and printing official weighted grade report cards.",
         solution: "Architected a full-stack dashboard utilizing Angular for state management, Node.js server pipelines, and a structured MySQL database.",
         contributions: [
-            "Designed the relational database schemas for handling thousands of student profiles.",
+            "Designed the relational database schemas for student profiles, subjects, and grades.",
             "Implemented the automated math engine that calculates final weighted grades in real time.",
             "Created secure administrative access tokens to safeguard sensitive academic data."
         ]
     },
     {
         title: "Codigo Clothing Apparel",
-        description: "An urban e-commerce powerhouse built for high visual impact and rapid performance. Focuses on seamless shopping and urban culture.",
+        description: "A streetwear e-commerce storefront built for strong visuals and fast performance.",
         image: "/Decodetheculture.webp",
         badges: ["Next.js", "React", "E-commerce", "Performance"],
         link: "https://decodetheculture.vercel.app/",
-        impact: "Optimized image delivery and state management to achieve a sub-1s load time, leading to a significant increase in user engagement.",
+        impact: "Optimized image delivery and state management for fast page loads on mobile connections.",
         category: "Frontend / UI",
         problem: "Streetwear clothing brands require web interfaces that load fast on mobile devices while maintaining high-impact, visual brand assets.",
         solution: "Developed a Next.js static e-commerce storefront that utilizes automatic image optimization and lazy-loading layouts.",
         contributions: [
             "Built visual streetwear product grids and modular cart panels.",
             "Configured Next.js Image optimizations to balance high catalog details with rapid page paint.",
-            "Optimized interactive UI components to secure under 1-second load times."
+            "Optimized interactive UI components to keep page loads and interactions fast."
         ]
     },
     {
@@ -161,7 +170,7 @@ export const projects: Project[] = [
         image: "/CRM.png",
         badges: ["React", "Next.js", "Node.js", "Responsive Design", "Authentication"],
         link: "https://crm-system-seven-delta.vercel.app/login",
-        impact: "Developed a secure authentication portal and centralized dashboard for managing leads and daily activities, improving overall workflow efficiency.",
+        impact: "Developed a secure authentication portal and centralized dashboard for managing leads and daily activities in one place.",
         category: "Full-Stack",
         problem: "Design agencies struggle to track client leads, communication records, and project updates, leading to lost client outreach and disorganized workflow schedules.",
         solution: "Built a secure, centralized Customer Relationship Management (CRM) system featuring administrative authentication gates and tracking pipelines.",

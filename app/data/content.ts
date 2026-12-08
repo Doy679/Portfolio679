@@ -1,3 +1,4 @@
+import { caseStudyHref } from './case-studies';
 import { projects } from './projects';
 
 export const NAV = [
@@ -65,6 +66,8 @@ export interface FeaturedProject {
   category: string;
   name: string;
   link: string;
+  /** Path of the project's case-study page, when it has one. */
+  caseStudy?: string;
   images: [Shot, Shot, Shot];
 }
 
@@ -106,6 +109,7 @@ export const FEATURED: FeaturedProject[] = Object.entries(FEATURED_SHOTS).map(([
     category: project.category ?? 'Website',
     name: project.title,
     link: project.link ?? '#',
+    caseStudy: caseStudyHref(project.title),
     images,
   };
 });

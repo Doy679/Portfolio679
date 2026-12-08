@@ -68,7 +68,18 @@ function Card({
               </h3>
             </div>
           </div>
-          <LiveProjectButton href={project.link} ariaLabel={`Live project: ${project.name}`} />
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            {project.caseStudy ? (
+              <LiveProjectButton
+                href={project.caseStudy}
+                label="Case Study"
+                ariaLabel={`Case study: ${project.name}`}
+                internal
+                compact
+              />
+            ) : null}
+            <LiveProjectButton href={project.link} ariaLabel={`Live project: ${project.name}`} compact />
+          </div>
         </div>
 
         {/* Phones: the main view on top at full width, the two smaller views side by side under it,
