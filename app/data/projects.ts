@@ -34,7 +34,14 @@ export const projects: Project[] = [
         description: "The website of Red River Modular and Manufactured Homes, a Texas dealer of new manufactured and modular homes.",
         image: "/projects/red-river-modular-homes.jpg",
         link: "https://redrivermodularhomes.com/",
+        badges: ["WordPress", "Elementor", "UI & Layout", "Maintenance"],
         category: "Web Design & Development",
+        solution: "I work on the site in WordPress with Elementor: building and updating pages, improving the interface and page layouts, and keeping the site maintained.",
+        contributions: [
+            "WordPress and Elementor development.",
+            "UI and layout enhancements across the site's pages.",
+            "Ongoing site maintenance."
+        ]
     },
     {
         title: "Byahero Motors E-Vehicle",

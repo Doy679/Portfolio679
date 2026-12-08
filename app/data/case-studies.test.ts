@@ -8,7 +8,7 @@ describe('case studies', () => {
     const titles = CASE_STUDIES.map((study) => study.project.title);
     expect(titles).toContain('Capital Home Mortgage');
     expect(titles).toContain('Byahero Motors E-Vehicle');
-    expect(titles).not.toContain('Red River Modular Homes');
+    expect(titles).toContain('Red River Modular Homes');
     for (const study of CASE_STUDIES) {
       expect(study.project.problem ?? study.project.solution).toBeTruthy();
     }
@@ -23,7 +23,7 @@ describe('case studies', () => {
   it('can be looked up by slug, and unknown slugs find nothing', () => {
     expect(getCaseStudy('aicon-clothing')?.project.title).toBe('AiCon Clothing');
     expect(getCaseStudy('nope')).toBeUndefined();
-    expect(getCaseStudy('red-river-modular-homes')).toBeUndefined();
+    expect(getCaseStudy('red-river-modular-homes')?.project.title).toBe('Red River Modular Homes');
   });
 
   it('link each one to the next, wrapping at the end', () => {
@@ -32,9 +32,10 @@ describe('case studies', () => {
     expect(nextCaseStudy(last.slug)).toBe(CASE_STUDIES[0]);
   });
 
-  it('give a link for a project with a write-up and none without', () => {
+  it('give a link for a project with a write-up and none for an unknown one', () => {
     expect(caseStudyHref('Capital Home Mortgage')).toBe('/projects/capital-home-mortgage');
-    expect(caseStudyHref('Red River Modular Homes')).toBeUndefined();
+    expect(caseStudyHref('Red River Modular Homes')).toBe('/projects/red-river-modular-homes');
+    expect(caseStudyHref('No Such Project')).toBeUndefined();
   });
 });
 
@@ -42,7 +43,7 @@ describe('featured cards', () => {
   it('carry the case-study link when there is one', () => {
     const byName = Object.fromEntries(FEATURED.map((card) => [card.name, card]));
     expect(byName['Graphicmate Enterprise'].caseStudy).toBe('/projects/graphicmate-enterprise');
-    expect(byName['Red River Modular Homes'].caseStudy).toBeUndefined();
+    expect(byName['Red River Modular Homes'].caseStudy).toBe('/projects/red-river-modular-homes');
   });
 
   it('label the two client sites as web design and development', () => {
