@@ -1,9 +1,13 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { MARQUEE_IMAGES } from '../data/content';
-import { marqueeOffset } from '../lib/motion-math';
+import { marqueeOffset, marqueeTravel, wrapOffset } from '../lib/motion-math';
+
+/** How fast the rows drift on their own, in px per second. Scrolling adds to it. */
+const DRIFT = 40;
 
 const half = Math.ceil(MARQUEE_IMAGES.length / 2);
 const ROWS = [MARQUEE_IMAGES.slice(0, half), MARQUEE_IMAGES.slice(half)];
@@ -15,52 +19,104 @@ export default function Marquee() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    // With reduced motion the rows stay where the stylesheet puts them; the links still work.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let raf = 0;
-    let listening = false;
+    let last = 0;
+    let elapsed = 0;
+    let onScreen = false;
+    let held = false;
     let sectionTop = 0;
+    let spans: number[] = [];
 
     const measure = () => {
       sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    };
-    const apply = () => {
-      raf = 0;
-      const x = marqueeOffset(window.scrollY, sectionTop, window.innerHeight) - 200;
-      rowRefs.current[0]?.style.setProperty('--x', `${x}px`);
-      rowRefs.current[1]?.style.setProperty('--x', `${-x}px`);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(apply);
-    };
-    const onResize = () => {
-      measure();
-      onScroll();
+      // One repeat of a row: the distance from a tile to its copy in the next set.
+      spans = rowRefs.current.map((row, r) => {
+        const tiles = row?.children;
+        const count = ROWS[r].length;
+        if (!tiles || tiles.length <= count) return 0;
+        return (tiles[count] as HTMLElement).offsetLeft - (tiles[0] as HTMLElement).offsetLeft;
+      });
     };
 
-    // Only follow the scroll while the rows can be seen.
+    const frame = (time: number) => {
+      raf = 0;
+      // While the pointer rests on a tile the drift waits, so links are easy to hit.
+      if (!held) elapsed += Math.min(time - last, 100);
+      last = time;
+      const travel = marqueeTravel(marqueeOffset(window.scrollY, sectionTop, window.innerHeight), elapsed, DRIFT);
+      rowRefs.current.forEach((row, r) => {
+        const span = spans[r];
+        if (!row || !span) return;
+        // Row one runs right, row two runs left. Shifting by one span keeps tiles on both sides.
+        const x = wrapOffset(r === 0 ? travel : -travel, span) - span;
+        row.style.setProperty('--x', `${x}px`);
+      });
+      schedule();
+    };
+    const schedule = () => {
+      if (raf || !onScreen || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (raf) return;
+      last = performance.now();
+      schedule();
+    };
+    const stop = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    const onEnter = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') held = true;
+    };
+    const onLeave = () => {
+      held = false;
+    };
+    const onFocusIn = () => {
+      held = true;
+    };
+    const onFocusOut = () => {
+      held = false;
+    };
+    const onVisibility = () => (document.hidden ? stop() : start());
+
     const sight = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !listening) {
-          listening = true;
+        onScreen = entry.isIntersecting;
+        if (onScreen) {
           measure();
-          window.addEventListener('scroll', onScroll, { passive: true });
-          onScroll();
-        } else if (!entry.isIntersecting && listening) {
-          listening = false;
-          window.removeEventListener('scroll', onScroll);
+          start();
+        } else {
+          stop();
         }
       },
       { rootMargin: '200px 0px' },
     );
     sight.observe(section);
-    window.addEventListener('resize', onResize);
+    const sizer = new ResizeObserver(measure);
+    sizer.observe(section);
+
+    section.addEventListener('pointerenter', onEnter);
+    section.addEventListener('pointerleave', onLeave);
+    section.addEventListener('focusin', onFocusIn);
+    section.addEventListener('focusout', onFocusOut);
+    window.addEventListener('resize', measure);
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
+      stop();
       sight.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
-      if (raf) cancelAnimationFrame(raf);
+      sizer.disconnect();
+      section.removeEventListener('pointerenter', onEnter);
+      section.removeEventListener('pointerleave', onLeave);
+      section.removeEventListener('focusin', onFocusIn);
+      section.removeEventListener('focusout', onFocusOut);
+      window.removeEventListener('resize', measure);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
@@ -80,18 +136,44 @@ export default function Marquee() {
           style={{ '--n': row.length } as CSSProperties}
         >
           {[0, 1, 2].flatMap((copy) =>
-            row.map((image) => (
-              <Image
-                key={`${copy}-${image.src}`}
-                src={image.src}
-                alt={copy === 1 ? image.alt : ''}
-                aria-hidden={copy === 1 ? undefined : true}
-                width={420}
-                height={270}
-                loading="lazy"
-                className="marquee-tile rounded-2xl object-cover"
-              />
-            )),
+            row.map((project) => {
+              // The row is shown three times to loop; only the middle copy is announced and tabbable.
+              const real = copy === 1;
+              const picture = (
+                <>
+                  <Image
+                    src={project.src}
+                    alt={real ? `${project.title} website` : ''}
+                    width={420}
+                    height={270}
+                    loading="lazy"
+                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105 group-focus-visible:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-sm font-medium uppercase tracking-wider text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="truncate">{project.title}</span>
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+                  </span>
+                </>
+              );
+              const shared = 'marquee-tile group relative block overflow-hidden rounded-2xl';
+              return project.href ? (
+                <a
+                  key={`${copy}-${project.src}`}
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-hidden={real ? undefined : true}
+                  tabIndex={real ? undefined : -1}
+                  className={shared}
+                >
+                  {picture}
+                </a>
+              ) : (
+                <div key={`${copy}-${project.src}`} aria-hidden={real ? undefined : true} className={shared}>
+                  {picture}
+                </div>
+              );
+            }),
           )}
         </div>
       ))}

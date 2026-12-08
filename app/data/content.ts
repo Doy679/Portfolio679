@@ -47,14 +47,16 @@ export const SERVICES = [
   },
 ];
 
+/** Every project, for the moving gallery. Each tile links to the live site. */
 export const MARQUEE_IMAGES = projects.map((project) => ({
   src: project.image,
-  alt: `${project.title} screenshot`,
+  title: project.title,
+  href: project.link,
 }));
 
 export interface Shot {
   src: string;
-  /** CSS object-position, used to show a different part of the same screenshot. */
+  /** CSS object-position: which part of the screenshot to keep in view. */
   position?: string;
 }
 
@@ -66,20 +68,33 @@ export interface FeaturedProject {
   images: [Shot, Shot, Shot];
 }
 
-const FEATURED_TITLES = ['Byahero Motors E-Vehicle', 'AiCon Clothing', 'Graphicmate Enterprise'];
+// Each featured project: two smaller views on the left, one main view on the right.
+const FEATURED_SHOTS: Record<string, [Shot, Shot, Shot]> = {
+  'Byahero Motors E-Vehicle': [
+    { src: '/projects/byahero-2.jpg', position: 'right center' },
+    { src: '/projects/byahero-3.jpg', position: 'center bottom' },
+    { src: '/ByaheroMotors.webp', position: 'center' },
+  ],
+  'AiCon Clothing': [
+    { src: '/projects/aicon-2.jpg', position: 'center' },
+    { src: '/projects/aicon-3.jpg', position: 'center' },
+    { src: '/AiconClothing.webp', position: 'center top' },
+  ],
+  'Graphicmate Enterprise': [
+    { src: '/GraphicMate.webp', position: 'left center' },
+    { src: '/GraphicMate.webp', position: 'right center' },
+    { src: '/projects/graphicmate-1.jpg', position: 'center' },
+  ],
+};
 
-export const FEATURED: FeaturedProject[] = FEATURED_TITLES.map((title, index) => {
+export const FEATURED: FeaturedProject[] = Object.entries(FEATURED_SHOTS).map(([title, images], index) => {
   const project = projects.find((item) => item.title === title);
   if (!project) throw new Error(`Featured project not found: ${title}`);
   return {
     number: String(index + 1).padStart(2, '0'),
-    category: project.category,
+    category: project.category ?? 'Web',
     name: project.title,
     link: project.link ?? '#',
-    images: [
-      { src: project.image, position: 'left top' },
-      { src: project.image, position: 'right bottom' },
-      { src: project.image, position: 'center top' },
-    ],
+    images,
   };
 });

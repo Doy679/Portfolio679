@@ -42,16 +42,17 @@ body {
   outline-offset: 3px;
 }
 
-/* Marquee rows: one "set" is n tiles plus n gaps; rows start one set to the left
-   so there is always artwork on both sides while they slide. */
+/* Marquee rows. Each row shows its tiles three times. One "set" is n tiles plus
+   n gaps, and a row rests one set to the left so there is artwork on both
+   sides. The script then drives --x; without it (reduced motion) rows stay put. */
 .marquee-row {
   --tile: clamp(220px, 58vw, 420px);
   --gap: 0.75rem;
-  --x: 0px;
+  --x: calc(var(--n) * (var(--tile) + var(--gap)) * -1);
   display: flex;
   gap: var(--gap);
   width: max-content;
-  transform: translate3d(calc(var(--n) * (var(--tile) + var(--gap)) * -1 + var(--x)), 0, 0);
+  transform: translate3d(var(--x), 0, 0);
   will-change: transform;
 }
 
@@ -86,4 +87,29 @@ body {
   .hero-portrait {
     width: min(clamp(640px, 78vh, 46vw), calc(88svh * 0.8427));
   }
+}
+
+/* Stacking project cards. Each slot sticks below the top of the screen and the
+   card inside is never taller than what is left of the visible viewport, so it
+   cannot be clipped on a short screen. 72px covers the largest stagger (56px)
+   plus a little breathing room. */
+.project-slot {
+  --stick: 6rem;
+  position: sticky;
+  top: var(--stick);
+  height: 85svh;
+}
+@media (min-width: 768px) {
+  .project-slot {
+    --stick: 8rem;
+  }
+}
+@media (max-height: 600px) {
+  .project-slot {
+    --stick: 1rem;
+    height: 100svh;
+  }
+}
+.project-card {
+  max-height: calc(100svh - var(--stick) - 72px);
 }

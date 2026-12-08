@@ -219,7 +219,7 @@ export default function LivingPortrait({ alt, className = '' }: { alt: string; c
         priority
         draggable={false}
         sizes="(min-width: 1024px) 46vw, (min-width: 768px) 600px, (min-width: 640px) 500px, 92vw"
-        className="object-contain transition-opacity duration-150"
+        className="object-contain"
         style={{
           opacity: live ? 0 : 1,
           WebkitMaskImage: 'linear-gradient(to bottom, #000 86%, transparent 100%)',
@@ -229,7 +229,7 @@ export default function LivingPortrait({ alt, className = '' }: { alt: string; c
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none absolute transition-opacity duration-150"
+        className="pointer-events-none absolute"
         style={{
           left: `-${spread}`,
           top: `-${spread}`,

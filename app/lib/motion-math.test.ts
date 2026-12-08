@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardTargetScale, marqueeOffset } from './motion-math';
+import { cardTargetScale, marqueeOffset, marqueeTravel, wrapOffset } from './motion-math';
 
 describe('marqueeOffset', () => {
   it('is 30% of how far the section has travelled into view', () => {
@@ -19,5 +19,34 @@ describe('cardTargetScale', () => {
 
   it('leaves the last card at full size', () => {
     expect(cardTargetScale(2, 3)).toBe(1);
+  });
+});
+
+describe('wrapOffset', () => {
+  it('keeps an offset inside one repeat of the row', () => {
+    expect(wrapOffset(250, 1000)).toBe(250);
+    expect(wrapOffset(1250, 1000)).toBe(250);
+    expect(wrapOffset(5000, 1000)).toBe(0);
+  });
+
+  it('wraps negative offsets forward, so a row can run in either direction', () => {
+    expect(wrapOffset(-250, 1000)).toBe(750);
+    expect(wrapOffset(-2250, 1000)).toBe(750);
+  });
+
+  it('returns 0 when the row has not been measured yet', () => {
+    expect(wrapOffset(300, 0)).toBe(0);
+    expect(wrapOffset(300, NaN)).toBe(0);
+    expect(wrapOffset(NaN, 1000)).toBe(0);
+  });
+});
+
+describe('marqueeTravel', () => {
+  it('adds steady drift to the scroll-driven offset', () => {
+    expect(marqueeTravel(330, 2000, 40)).toBe(410);
+  });
+
+  it('still moves when the page has not scrolled', () => {
+    expect(marqueeTravel(0, 1000, 40)).toBe(40);
   });
 });

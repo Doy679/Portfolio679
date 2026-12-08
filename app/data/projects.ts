@@ -1,17 +1,32 @@
+// Only title, image and link are needed to show a project in the gallery.
+// The case-study fields are optional so a project can be listed before its
+// write-up exists.
 export interface Project {
     title: string;
     description: string;
     image: string;
-    badges: string[];
+    badges?: string[];
     link?: string;
-    impact: string;
-    category: "Frontend / UI" | "Full-Stack" | "Tools / Utilities";
-    problem: string;
-    solution: string;
-    contributions: string[];
+    impact?: string;
+    category?: "Frontend / UI" | "Full-Stack" | "Tools / Utilities";
+    problem?: string;
+    solution?: string;
+    contributions?: string[];
 }
 
 export const projects: Project[] = [
+    {
+        title: "Capital Home Mortgage",
+        description: "The website of Capital Home Mortgage, a mortgage lender offering purchase, refinance, and construction loan programs.",
+        image: "/projects/capital-home-mortgage.jpg",
+        link: "https://capitalhomemortgage.com/",
+    },
+    {
+        title: "Red River Modular Homes",
+        description: "The website of Red River Modular and Manufactured Homes, a Texas dealer of new manufactured and modular homes.",
+        image: "/projects/red-river-modular-homes.jpg",
+        link: "https://redrivermodularhomes.com/",
+    },
     {
         title: "Byahero Motors E-Vehicle",
         description: "A campaign and test-drive booking site for Byahero Motors Corporation's affordable electric vehicle, pairing a benefit-led product story with showroom directions and an on-the-spot slot reservation flow.",
