@@ -14,7 +14,7 @@ export function otherTheme(theme: Theme): Theme {
 }
 
 /**
- * Runs in <head> before the first paint and sets data-theme on <html>, so a
+ * Runs first thing in <body>, before the first paint, and sets data-theme on <html>, so a
  * reload never shows the wrong theme first. It does what resolveTheme does;
  * the test suite checks that the two agree.
  */

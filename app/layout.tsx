@@ -88,10 +88,14 @@ export default function RootLayout({
   return (
     // The script sets data-theme on <html> before React loads, hence suppressHydrationWarning.
     <html lang="en" className={`${kanit.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
+      <body className={`${kanit.className} antialiased`}>
+        {/* First thing in the body, so it still runs before anything is painted.
+            It is kept out of the head on purpose: hosts add their own nodes
+            there (Netlify adds a comment), and an element of ours next to
+            them makes hydration fail and React rebuild the whole document. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
-      <body className={`${kanit.className} antialiased`}>{children}</body>
+        {children}
+      </body>
     </html>
   )
 }
