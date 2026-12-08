@@ -108,22 +108,6 @@ export const projects: Project[] = [
         ]
     },
     {
-        title: "Brisasolei",
-        description: "A resort booking site built around a smooth guest experience, with a fully responsive design and a room availability search.",
-        image: "/Brisasolei.webp",
-        badges: ["Next.js", "React", "Tailwind CSS", "GSAP"],
-        link: "https://brisasolei.netlify.app/",
-        impact: "Built a custom reservation flow designed to make booking simpler, especially on phones.",
-        category: "Frontend / UI",
-        problem: "Resort booking systems are often cluttered and confusing, leading to high abandonment rates when guests attempt reservation checkouts on mobile screens.",
-        solution: "Engineered a minimalist, multi-step booking wizard using React states, styled with Tailwind CSS, and polished with smooth GSAP transition cues.",
-        contributions: [
-            "Built the reactive room search and availability-checking interfaces.",
-            "Integrated Lenis smooth scroll and custom GSAP slide animations for a premium app feel.",
-            "Simplified the checkout inputs so a reservation takes fewer steps on a phone."
-        ]
-    },
-    {
         title: "Federation Cooperatives",
         description: "A centralized administrative dashboard and public portal for a cooperative federation. It automates reporting and simplifies record management.",
         image: "/FonusCebu.webp",

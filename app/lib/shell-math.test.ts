@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeIndex, cebuTime, scrollProgress, tilt } from './shell-math';
+import { activeIndex, cebuTime, scrollProgress, tilt, toggleOpen } from './shell-math';
 
 describe('activeIndex', () => {
   // tops are each section's distance from the top of the viewport
@@ -64,5 +64,16 @@ describe('scrollProgress', () => {
     expect(scrollProgress(0, 800, 1000)).toBe(0);
     expect(scrollProgress(0, 1000, 1000)).toBe(0);
     expect(scrollProgress(Number.NaN, 3000, 1000)).toBe(0);
+  });
+});
+
+describe('toggleOpen', () => {
+  it('opens a card when none or another one is open', () => {
+    expect(toggleOpen(null, 'UI/UX Design')).toBe('UI/UX Design');
+    expect(toggleOpen('Web Animation', 'UI/UX Design')).toBe('UI/UX Design');
+  });
+
+  it('closes the card that is already open', () => {
+    expect(toggleOpen('UI/UX Design', 'UI/UX Design')).toBeNull();
   });
 });

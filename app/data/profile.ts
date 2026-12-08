@@ -24,9 +24,9 @@ export const PROFILE = {
   tagline: 'I build fast, clean interfaces, and I keep the servers behind them running.',
   focus: ['React', 'Next.js', 'TypeScript', 'cPanel', 'DNS', 'SSL'],
   availability: 'Available for work',
-  // Only facts that can be checked: the degree from the CV and the projects listed on this site.
+  // The graduation year with the role they are going for, and the projects listed on this site.
   stats: [
-    { value: '2026', label: "BSIT graduate · Dean's Lister" },
+    { value: '2026', label: 'Aspiring Junior Frontend Developer' },
     { value: String(projects.length), label: 'Projects on this site' },
   ],
   links: siteConfig.links,

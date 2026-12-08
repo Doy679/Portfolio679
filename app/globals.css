@@ -397,68 +397,86 @@ body {
   background-color: color-mix(in srgb, var(--color-mist) 7%, transparent);
 }
 
-/* Service cards. The scope face (label, name, points, link) is the content.
-   On touch and narrow screens it is shown as it is. Where there is a pointer,
-   a poster face with a large icon covers it and gives way on hover or focus,
-   and the scope face is drawn inverted: ink on a mist fill. */
+/* Service cards. A poster face (number, large icon, large name) covers the
+   scope face (name, three points, link to the contact form), which is drawn
+   inverted: ink on a mist fill. With a mouse the card turns over on hover; on
+   touch screens it turns over on tap (data-open); keyboard focus on the link
+   turns it over everywhere. */
+.ed-service {
+  min-height: 20rem;
+  cursor: pointer;
+}
 .ed-service-scope {
-  --svc-strong: var(--color-mist);
-  --svc-text: var(--color-soft);
-  --svc-faint: var(--color-dim);
-  --svc-rule: var(--color-line);
+  --svc-strong: var(--color-ink);
+  --svc-text: color-mix(in srgb, var(--color-ink) 88%, var(--color-mist));
+  --svc-faint: color-mix(in srgb, var(--color-ink) 72%, var(--color-mist));
+  --svc-rule: color-mix(in srgb, var(--color-ink) 22%, var(--color-mist));
+  background: var(--color-mist);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 .ed-service-poster {
-  display: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    var(--color-ink) 30%,
+    color-mix(in srgb, var(--color-mist) 6%, var(--color-ink)) 100%
+  );
+  transition: opacity 0.3s ease;
 }
-@media (hover: hover) and (min-width: 640px) {
+.ed-service-icon {
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-service[data-open] .ed-service-scope,
+.ed-service:focus-within .ed-service-scope {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ed-service[data-open] .ed-service-poster,
+.ed-service:focus-within .ed-service-poster {
+  opacity: 0;
+}
+.ed-service[data-open] .ed-service-icon,
+.ed-service:focus-within .ed-service-icon {
+  transform: scale(1.06);
+}
+.ed-service[data-open] .ed-draw {
+  transform: scaleX(1);
+}
+@media (min-width: 640px) {
   .ed-service {
     min-height: 22rem;
   }
-  .ed-service-scope {
-    --svc-strong: var(--color-ink);
-    --svc-text: color-mix(in srgb, var(--color-ink) 88%, var(--color-mist));
-    --svc-faint: color-mix(in srgb, var(--color-ink) 72%, var(--color-mist));
-    --svc-rule: color-mix(in srgb, var(--color-ink) 22%, var(--color-mist));
-    background: var(--color-mist);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .ed-service:hover .ed-service-scope {
+    opacity: 1;
+    pointer-events: auto;
   }
-  .ed-service-badge {
+  .ed-service:hover .ed-service-poster {
+    opacity: 0;
+  }
+  .ed-service:hover .ed-service-icon {
+    transform: scale(1.06);
+  }
+  .ed-service-tap {
     display: none;
   }
-  .ed-service-name {
-    margin-top: 0.875rem;
-    font-size: 1.25rem;
+}
+@media (hover: none) {
+  .ed-service-hover {
+    display: none;
   }
-  .ed-service-poster {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    overflow: hidden;
-    pointer-events: none;
-    background: linear-gradient(
-      145deg,
-      var(--color-ink) 30%,
-      color-mix(in srgb, var(--color-mist) 6%, var(--color-ink)) 100%
-    );
-    transition: opacity 0.3s ease;
-  }
-  .ed-service-icon {
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
-    mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .ed-service:hover .ed-service-scope,
-  .ed-service:focus-within .ed-service-scope {
-    opacity: 1;
-  }
-  .ed-service:hover .ed-service-poster,
-  .ed-service:focus-within .ed-service-poster {
-    opacity: 0;
-  }
-  .ed-service:hover .ed-service-icon,
-  .ed-service:focus-within .ed-service-icon {
-    transform: scale(1.06);
+  /* A tap turns the card over, so only the link itself leads to the form. */
+  .ed-service-link::after {
+    display: none;
   }
 }
 
@@ -498,6 +516,7 @@ body {
   .ed-chip:hover,
   .ed-service:hover .ed-service-icon,
   .ed-service:focus-within .ed-service-icon,
+  .ed-service[data-open] .ed-service-icon,
   .ed-studio:hover .ed-mark {
     transform: none;
   }

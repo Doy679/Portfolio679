@@ -63,6 +63,13 @@ describe('project cards', () => {
 
   it('are numbered in display order and link to a case study when one exists', () => {
     expect(PROJECT_CARDS.map((card) => card.number)).toEqual(PROJECT_CARDS.map((_, i) => String(i + 1).padStart(2, '0')));
-    expect(PROJECT_CARDS.find((card) => card.title === 'Brisasolei')?.caseStudy).toBe('/projects/brisasolei');
+    expect(PROJECT_CARDS.find((card) => card.title === 'Vicoy Photography')?.caseStudy).toBe(
+      '/projects/vicoy-photography',
+    );
+  });
+
+  it('leave out Brisasolei, which is not their project', () => {
+    const everything = JSON.stringify([projects, PROJECT_CARDS]);
+    expect(everything).not.toMatch(/brisasolei/i);
   });
 });

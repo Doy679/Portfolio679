@@ -52,3 +52,8 @@ export function scrollProgress(scrollTop: number, scrollHeight: number, viewport
   if (!(distance > 0) || !Number.isFinite(scrollTop)) return 0;
   return Math.max(0, Math.min(1, scrollTop / distance));
 }
+
+/** Which card is open after one is tapped: tapping the open card closes it. */
+export function toggleOpen(current: string | null, id: string): string | null {
+  return current === id ? null : id;
+}
