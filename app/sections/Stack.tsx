@@ -10,8 +10,8 @@ export default function Stack() {
       <SectionHeader section={SECTIONS[3]} note={`${count} tools`} />
       <dl>
         {STACK.map((group) => (
-          <Reveal key={group.label} className="grid gap-x-10 gap-y-4 border-b border-mist/10 py-6 md:grid-cols-[14rem_minmax(0,1fr)] md:items-start">
-            <dt className="pt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/55 sm:text-xs">
+          <Reveal key={group.label} className="grid gap-x-10 gap-y-4 border-b border-line py-6 md:grid-cols-[14rem_minmax(0,1fr)] md:items-start">
+            <dt className="pt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-dim sm:text-xs">
               <span className="tabular-nums">{group.number}</span> / {group.label}
             </dt>
             <dd>
@@ -19,7 +19,7 @@ export default function Stack() {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="border border-mist/15 px-3 py-1.5 text-sm text-mist/85 transition-colors duration-200 hover:border-mist/50 hover:text-mist sm:text-[15px]"
+                    className="ed-chip border border-edge px-3 py-1.5 text-sm text-soft sm:text-[15px]"
                   >
                     {item}
                   </li>

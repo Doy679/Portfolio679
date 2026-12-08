@@ -45,3 +45,10 @@ export function cebuTime(date: Date): string {
   // Some engines print midnight as 24.
   return `${pick('hour') === '24' ? '00' : pick('hour')}:${pick('minute')}`;
 }
+
+/** How far down the page the visitor is: 0 at the top, 1 at the very bottom. */
+export function scrollProgress(scrollTop: number, scrollHeight: number, viewportHeight: number): number {
+  const distance = scrollHeight - viewportHeight;
+  if (!(distance > 0) || !Number.isFinite(scrollTop)) return 0;
+  return Math.max(0, Math.min(1, scrollTop / distance));
+}

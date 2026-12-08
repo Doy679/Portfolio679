@@ -1,10 +1,56 @@
 @import "tailwindcss";
 
-@theme {
+/* Colours are named by what they are for, and each has a dark and a light
+   value. Dark is the default; app/lib/palette.test.ts checks the contrast of
+   both sets, so change them there-and-here together.
+     ink   the page                  mist  main text
+     soft  secondary text            dim   labels and captions
+     ghost large faded text, input borders (3:1 on the page)
+     edge  stronger hairlines        line  hairlines
+     hi    hover fill of a solid button
+     bad / good  form messages */
+@theme static {
   --font-sans: var(--font-kanit), 'Kanit', ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --color-ink: #0C0C0C;
   --color-mist: #D7E2EA;
+  --color-soft: #AAB4BB;
+  --color-dim: #8A949B;
+  --color-ghost: #5F666B;
+  --color-edge: #3A3E41;
+  --color-line: #202224;
+  --color-hi: #FFFFFF;
+  --color-bad: #FF8A8A;
+  --color-good: #9BE7B4;
+}
+
+:root {
+  color-scheme: dark;
+  /* The portrait's studio backdrop and the light that crosses it. */
+  --studio-top: #141516;
+  --studio-bottom: #0c0c0c;
+  --studio-light: rgba(215, 226, 234, 0.16);
+  --sweep: rgba(215, 226, 234, 0.1);
+  --shot-brightness: 0.9;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #F5F6F8;
+  --color-mist: #14181C;
+  --color-soft: #3E464D;
+  --color-dim: #59616A;
+  --color-ghost: #7C838A;
+  --color-edge: #AEB4BB;
+  --color-line: #D3D7DC;
+  --color-hi: #000000;
+  --color-bad: #B42318;
+  --color-good: #146C43;
+  --studio-top: #E9ECF0;
+  --studio-bottom: #D5DAE0;
+  --studio-light: rgba(255, 255, 255, 0.95);
+  --sweep: rgba(255, 255, 255, 0.55);
+  --shot-brightness: 1;
 }
 
 /* Tailwind's base layer already applies the reset (border-box, zero margin and
@@ -13,11 +59,16 @@
 
 html,
 body {
-  background: #0C0C0C;
-  color: #D7E2EA;
+  background: var(--color-ink);
+  color: var(--color-mist);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--color-mist);
+  color: var(--color-ink);
 }
 
 /* Below the large breakpoint a sticky top bar covers the first 3.5rem. */
@@ -37,8 +88,67 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #D7E2EA;
+  outline: 2px solid var(--color-mist);
   outline-offset: 3px;
+}
+
+/* Switching theme cross-fades the whole page (where the browser supports it). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+/* ---- Theme switch ------------------------------------------------------- */
+/* The active side is drawn from the attribute on <html>, so it is already
+   right when the page first paints, before any script has loaded. */
+.ed-theme-opt {
+  color: var(--color-dim);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.ed-theme-opt:hover {
+  color: var(--color-mist);
+}
+:root:not([data-theme='light']) .ed-theme-opt[data-opt='dark'],
+:root[data-theme='light'] .ed-theme-opt[data-opt='light'] {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+/* The top-bar button shows the theme it switches to. */
+:root:not([data-theme='light']) .ed-theme-icon[data-opt='dark'],
+:root[data-theme='light'] .ed-theme-icon[data-opt='light'] {
+  display: none;
+}
+
+/* ---- Scroll progress ---------------------------------------------------- */
+/* --p runs 0..1 with the page. Under the top bar on small screens, down the
+   sidebar's edge on large ones. */
+.ed-progress {
+  position: fixed;
+  z-index: 45;
+  top: calc(3.5rem - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #b600a8, #7621b0 55%, #be4c00);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  will-change: transform;
+}
+@media (min-width: 1024px) {
+  .ed-progress {
+    top: 0;
+    bottom: 0;
+    left: calc(17rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #b600a8, #7621b0 55%, #be4c00);
+    transform: scaleY(var(--p, 0));
+    transform-origin: top;
+  }
 }
 
 /* ---- Editorial layout -------------------------------------------------- */
@@ -70,8 +180,8 @@ body {
 .ed-frame {
   overflow: hidden;
   background:
-    radial-gradient(70% 55% at calc(50% + var(--tx) * 6%) calc(34% + var(--ty) * 4%), rgba(215, 226, 234, 0.16), transparent 72%),
-    linear-gradient(180deg, #141516, #0c0c0c);
+    radial-gradient(70% 55% at calc(50% + var(--tx) * 6%) calc(34% + var(--ty) * 4%), var(--studio-light), transparent 72%),
+    linear-gradient(180deg, var(--studio-top), var(--studio-bottom));
 }
 .ed-photo {
   transform: translate3d(calc(-50% + var(--tx) * -10px), calc(var(--ty) * -6px), 0);
@@ -85,9 +195,14 @@ body {
 .ed-studio:hover .ed-photo img {
   filter: grayscale(0.25) contrast(1.06) brightness(1.08);
 }
+/* The photo melts into the page at its foot; on paper a lighter touch keeps the suit. */
+:root[data-theme='light'] .ed-fade {
+  height: 16%;
+  opacity: 0.85;
+}
 /* A band of light that crosses the frame once when the pointer arrives. */
 .ed-sweep {
-  background: linear-gradient(105deg, transparent 40%, rgba(215, 226, 234, 0.1) 50%, transparent 60%);
+  background: linear-gradient(105deg, transparent 40%, var(--sweep) 50%, transparent 60%);
   transform: translate3d(-110%, 0, 0);
 }
 .ed-studio:hover .ed-sweep {
@@ -103,25 +218,44 @@ body {
   width: 14px;
   height: 14px;
   /* Each mark is two sides of a square; --sides picks which two. */
-  border: 0 solid rgba(215, 226, 234, 0.75);
+  border: 0 solid var(--color-soft);
   border-width: var(--sides);
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease;
+}
+.ed-studio:hover .ed-mark {
+  width: 20px;
+  height: 20px;
+  border-color: var(--color-mist);
 }
 .ed-hairline {
   background: linear-gradient(90deg, #b600a8, #7621b0 55%, #be4c00);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ed-rise {
-    animation: none;
+/* A section reached by its link draws the accent across its heading rule once. */
+.ed-arrive {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  section:target .ed-arrive {
+    animation: ed-arrive 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
   }
-  .ed-photo,
-  .ed-marks,
-  .ed-photo img,
-  .ed-studio:hover .ed-sweep {
-    transition: none;
+}
+@keyframes ed-arrive {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
   }
-  .ed-sweep {
-    display: none;
+  55% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
   }
 }
 
@@ -142,53 +276,183 @@ body {
   }
 }
 
+/* ---- Hover and press feedback ------------------------------------------- */
+/* Buttons give a little under the finger. */
+.ed-press {
+  transition:
+    transform 0.15s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.ed-press:active {
+  transform: translate3d(0, 1px, 0) scale(0.985);
+}
+
+/* A card that lights up: its outline brightens and the accent draws across
+   its top edge. Put .ed-lit on the card and .ed-draw on the accent line. */
+.ed-lit {
+  position: relative;
+}
+.ed-lit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--color-mist) 30%, transparent);
+  background: color-mix(in srgb, var(--color-mist) 3%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.ed-draw {
+  z-index: 3;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-lit:hover::after,
+.ed-lit:focus-within::after {
+  opacity: 1;
+}
+.ed-lit:hover .ed-draw,
+.ed-lit:focus-within .ed-draw {
+  transform: scaleX(1);
+}
+
 /* Project screenshots sit in greyscale like the portrait and wake up on hover. */
 .ed-shot {
-  filter: grayscale(1) contrast(1.05) brightness(0.9);
+  filter: grayscale(1) contrast(1.05) brightness(var(--shot-brightness));
   transition:
-    filter 0.5s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    filter 0.6s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .ed-card:hover .ed-shot,
 .ed-card:focus-within .ed-shot {
   filter: none;
-  transform: scale(1.03);
+  transform: scale(1.045);
 }
+
+/* List rows: the title steps aside and its number brightens. */
 .ed-row-title {
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ed-row-mark {
+  transition: color 0.3s ease;
 }
 .ed-row:hover .ed-row-title {
   transform: translate3d(6px, 0, 0);
 }
+.ed-row:hover .ed-row-mark {
+  color: var(--color-mist);
+}
 
-/* Service cards: the accent line draws in and the icon lifts. */
-.ed-service-line {
-  transform: scaleX(0);
-  transform-origin: left;
+/* Timeline rows: an accent rule drops down the left and the text makes room. */
+.ed-exp {
+  position: relative;
+}
+.ed-exp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, #b600a8, #7621b0 55%, #be4c00);
+  transform: scaleY(0);
+  transform-origin: top;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.ed-service:hover .ed-service-line {
-  transform: scaleX(1);
+.ed-exp-body {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.ed-exp-mark {
+  transition:
+    color 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .ed-exp:hover::before {
+    transform: scaleY(1);
+  }
+  .ed-exp:hover .ed-exp-body,
+  .ed-exp:hover .ed-exp-mark {
+    transform: translate3d(14px, 0, 0);
+  }
+  .ed-exp:hover .ed-exp-mark {
+    color: var(--color-mist);
+  }
+}
+
+/* Stack chips lift and fill slightly. */
+.ed-chip {
+  cursor: default;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.ed-chip:hover {
+  transform: translate3d(0, -2px, 0);
+  color: var(--color-mist);
+  border-color: var(--color-mist);
+  background-color: color-mix(in srgb, var(--color-mist) 7%, transparent);
+}
+
+/* Service cards: the icon lifts. */
 .ed-service-icon {
   transition:
     color 0.3s ease,
     transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .ed-service:hover .ed-service-icon {
-  color: rgba(215, 226, 234, 0.85);
+  color: var(--color-mist);
   transform: translate3d(0, -4px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ed-rise {
+    animation: none;
+  }
+  .ed-photo,
+  .ed-marks,
+  .ed-mark,
+  .ed-photo img,
+  .ed-studio:hover .ed-sweep,
+  .ed-press,
+  .ed-lit::after,
+  .ed-draw,
   .ed-shot,
   .ed-row-title,
-  .ed-service-line,
-  .ed-service-icon {
+  .ed-exp::before,
+  .ed-exp-body,
+  .ed-exp-mark,
+  .ed-chip,
+  .ed-service-icon,
+  .ed-theme-opt {
     transition: none;
   }
+  .ed-sweep {
+    display: none;
+  }
+  .ed-press:active,
   .ed-card:hover .ed-shot,
-  .ed-card:focus-within .ed-shot {
+  .ed-card:focus-within .ed-shot,
+  .ed-row:hover .ed-row-title,
+  .ed-exp:hover .ed-exp-body,
+  .ed-exp:hover .ed-exp-mark,
+  .ed-chip:hover,
+  .ed-service:hover .ed-service-icon,
+  .ed-studio:hover .ed-mark {
     transform: none;
+  }
+  .ed-studio:hover .ed-mark {
+    width: 14px;
+    height: 14px;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

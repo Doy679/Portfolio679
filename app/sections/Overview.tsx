@@ -15,8 +15,8 @@ export default function Overview() {
       className="grid gap-x-14 gap-y-16 pb-16 pt-10 sm:pt-14 lg:min-h-svh lg:content-center lg:py-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:items-end 2xl:grid-cols-[minmax(0,1fr)_minmax(0,27.5rem)]"
     >
       <div className="ed-name-box min-w-0">
-        <p className="ed-rise font-mono text-[11px] uppercase tracking-[0.2em] text-mist/50 sm:text-xs" style={delay(0)}>
-          <span className="text-mist/80">{SECTIONS[0].number} / Overview</span>
+        <p className="ed-rise font-mono text-[11px] uppercase tracking-[0.2em] text-dim sm:text-xs" style={delay(0)}>
+          <span className="text-soft">{SECTIONS[0].number} / Overview</span>
           <span aria-hidden="true" className="mx-3">
             ·
           </span>
@@ -31,7 +31,7 @@ export default function Overview() {
         >
           <span aria-hidden="true" className="block">
             {nameParts.strong}
-            <span className="text-mist/30">{nameParts.soft}</span>
+            <span className="text-ghost">{nameParts.soft}</span>
           </span>
           <span aria-hidden="true" className="block">
             {nameParts.last}
@@ -45,7 +45,7 @@ export default function Overview() {
           {PROFILE.role}.
         </p>
         <p
-          className="ed-rise mt-4 max-w-[34rem] border-l border-mist/25 pl-4 text-base font-light leading-relaxed text-mist/70 sm:text-lg"
+          className="ed-rise mt-4 max-w-[34rem] border-l border-edge pl-4 text-base font-light leading-relaxed text-soft sm:text-lg"
           style={delay(0.22)}
         >
           {PROFILE.tagline}
@@ -54,7 +54,7 @@ export default function Overview() {
         <div className="ed-rise mt-9 flex flex-wrap gap-3" style={delay(0.3)}>
           <a
             href="#contact"
-            className="group inline-flex h-12 items-center gap-3 bg-mist px-6 text-[15px] font-medium tracking-tight text-ink transition-colors duration-200 hover:bg-white"
+            className="group inline-flex h-12 items-center gap-3 bg-mist px-6 text-[15px] font-medium tracking-tight text-ink ed-press hover:bg-hi"
           >
             Get in touch
             <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -63,7 +63,7 @@ export default function Overview() {
             href={RESUME_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 items-center gap-3 border border-mist/25 px-6 text-[15px] font-medium tracking-tight text-mist transition-colors duration-200 hover:border-mist/70"
+            className="group inline-flex h-12 items-center gap-3 border border-edge px-6 text-[15px] font-medium tracking-tight text-mist ed-press hover:border-mist"
           >
             Resume
             <ArrowUpRight
@@ -75,7 +75,7 @@ export default function Overview() {
 
         <ul
           aria-label="Main tools"
-          className="ed-rise mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/45 sm:text-xs"
+          className="ed-rise mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-dim sm:text-xs"
           style={delay(0.38)}
         >
           {PROFILE.focus.map((item) => (

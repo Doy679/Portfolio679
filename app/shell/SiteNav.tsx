@@ -7,6 +7,8 @@ import { FaFacebook, FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { RESUME_HREF } from '../data/content';
 import { PROFILE, SECTIONS } from '../data/profile';
 import { activeIndex, cebuTime } from '../lib/shell-math';
+import ScrollProgress from './ScrollProgress';
+import { ThemeButton, ThemeSwitch } from './ThemeToggle';
 
 const SOCIALS = [
   { label: 'GitHub', href: PROFILE.links.github, Icon: FaGithub },
@@ -56,7 +58,7 @@ function LocalTime() {
     return () => window.clearInterval(timer);
   }, []);
   return (
-    <p className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">
+    <p className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
       <span>{PROFILE.city}</span>
       {/* Fixed width, so the row does not move when the time arrives. */}
       <span className="min-w-[9ch] text-right tabular-nums">{time ? `${time} PHT` : ''}</span>
@@ -66,7 +68,7 @@ function LocalTime() {
 
 function Availability() {
   return (
-    <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/80">
+    <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-soft">
       <span aria-hidden="true" className="relative flex size-2">
         <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/60 motion-reduce:animate-none" />
         <span className="relative size-2 rounded-full bg-emerald-400" />
@@ -86,7 +88,7 @@ function Socials({ className = '' }: { className?: string }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="flex size-10 items-center justify-center text-mist/60 transition-colors duration-200 hover:text-mist"
+            className="flex size-10 items-center justify-center text-dim transition-colors duration-200 hover:text-mist"
           >
             <Icon aria-hidden="true" className="size-[18px]" />
           </a>
@@ -102,7 +104,7 @@ function ResumeLink({ className = '' }: { className?: string }) {
       href={RESUME_HREF}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70 transition-colors duration-200 hover:text-mist ${className}`}
+      className={`group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-soft transition-colors duration-200 hover:text-mist ${className}`}
     >
       Resume
       <ArrowUpRight
@@ -146,11 +148,19 @@ export default function SiteNav({ home = true, current = 'overview' }: { home?: 
 
   return (
     <>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-mist focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ink"
+      >
+        Skip to content
+      </a>
+      <ScrollProgress />
+
       {/* Large screens: a fixed sidebar. */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[17rem] flex-col border-r border-mist/10 bg-ink px-7 py-8 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[17rem] flex-col overflow-y-auto border-r border-line bg-ink px-7 py-8 lg:flex">
         <SectionLink home={home} id="overview" className="block">
           <span className="block text-xl font-semibold leading-tight tracking-tight text-mist">{PROFILE.shortName}</span>
-          <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">
+          <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
             {PROFILE.sidebarRole}
           </span>
         </SectionLink>
@@ -165,7 +175,7 @@ export default function SiteNav({ home = true, current = 'overview' }: { home?: 
                     home={home}
                     id={section.id}
                     aria-current={isCurrent ? 'location' : undefined}
-                    className={`group flex items-center gap-3 py-2.5 transition-colors duration-300 ${isCurrent ? 'text-mist' : 'text-mist/45 hover:text-mist/80'}`}
+                    className={`group flex items-center gap-3 py-2.5 transition-colors duration-300 ${isCurrent ? 'text-mist' : 'text-dim hover:text-soft'}`}
                   >
                     {/* The marker grows instead of the row changing size, so nothing shifts. */}
                     <span aria-hidden="true" className="flex w-10 items-center">
@@ -182,34 +192,38 @@ export default function SiteNav({ home = true, current = 'overview' }: { home?: 
           </ol>
         </nav>
 
-        <div className="flex flex-col gap-4 border-t border-mist/10 pt-6">
+        <div className="flex flex-col gap-4 border-t border-line pt-6">
           <Availability />
           <div className="flex items-center justify-between">
             <Socials className="-ml-2.5" />
             <ResumeLink />
           </div>
-          <div className="border-t border-mist/10 pt-4">
+          <div className="flex flex-col gap-4 border-t border-line pt-4">
+            <ThemeSwitch />
             <LocalTime />
           </div>
         </div>
       </aside>
 
       {/* Smaller screens: a top bar and a full-screen menu. */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-mist/10 bg-ink/85 px-5 backdrop-blur-md sm:px-8 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-ink/85 px-5 backdrop-blur-md sm:px-8 lg:hidden">
         <SectionLink home={home} id="overview" className="text-base font-semibold tracking-tight text-mist">
           {PROFILE.shortName}
         </SectionLink>
-        <button
-          ref={toggleRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen((value) => !value)}
-          className="-mr-2 flex h-10 items-center gap-2 px-2 font-mono text-[11px] uppercase tracking-[0.18em] text-mist"
-        >
-          {open ? 'Close' : 'Menu'}
-          {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
-        </button>
+        <div className="-mr-2 flex items-center">
+          <ThemeButton />
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-10 items-center gap-2 px-2 font-mono text-[11px] uppercase tracking-[0.18em] text-mist"
+          >
+            {open ? 'Close' : 'Menu'}
+            {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+          </button>
+        </div>
       </header>
 
       <div
@@ -220,14 +234,14 @@ export default function SiteNav({ home = true, current = 'overview' }: { home?: 
         <nav aria-label="Sections">
           <ol>
             {SECTIONS.map((section, index) => (
-              <li key={section.id} className="border-b border-mist/10">
+              <li key={section.id} className="border-b border-line">
                 <SectionLink
                   home={home}
                   id={section.id}
                   ref={index === 0 ? firstLinkRef : undefined}
                   aria-current={index === active ? 'location' : undefined}
                   onClick={() => setOpen(false)}
-                  className={`flex items-baseline gap-4 py-4 ${index === active ? 'text-mist' : 'text-mist/60'}`}
+                  className={`flex items-baseline gap-4 py-4 ${index === active ? 'text-mist' : 'text-dim'}`}
                 >
                   <span className="font-mono text-xs tabular-nums tracking-[0.18em]">{section.number}</span>
                   <span className="text-3xl font-semibold tracking-tight">{section.label}</span>
@@ -242,6 +256,7 @@ export default function SiteNav({ home = true, current = 'overview' }: { home?: 
             <Socials className="-ml-2.5" />
             <ResumeLink />
           </div>
+          <ThemeSwitch />
           <LocalTime />
         </div>
       </div>

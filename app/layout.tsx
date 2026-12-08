@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import { JetBrains_Mono, Kanit } from 'next/font/google'
+import { PROFILE } from './data/profile'
+import { THEME_SCRIPT } from './lib/theme'
 import './globals.css'
+
+const TITLE = `${PROFILE.name} | ${PROFILE.role}`
+const DESCRIPTION = `${PROFILE.role} based in ${PROFILE.city}, Philippines. ${PROFILE.tagline}`
 
 const kanit = Kanit({
   subsets: ['latin'],
@@ -19,24 +24,24 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://rgonzales.netlify.app/'),
   title: {
-    default: 'Rondether Gonzales | Junior Frontend Developer',
+    default: TITLE,
     template: '%s | Rondether Gonzales'
   },
-  description: 'Aspiring Junior Frontend Developer specializing in React, Next.js, and high-performance web animations. Explore my portfolio of digital solutions.',
+  description: DESCRIPTION,
   icons: {
     icon: '/Favicon.jpeg',
     shortcut: '/favicon.ico',
     apple: '/Favicon.jpeg',
   },
-  keywords: ['Frontend Developer', 'React Developer', 'Web Development', 'Next.js', 'GSAP Animations', 'Portfolio'],
+  keywords: ['Frontend Developer', 'IT Web Systems', 'React Developer', 'Next.js', 'Web Development', 'Cebu', 'Portfolio'],
   authors: [{ name: 'Rondether Gonzales' }],
   creator: 'Rondether Gonzales',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://rgonzales.netlify.app/',
-    title: 'Rondether Gonzales | Junior Frontend Developer',
-    description: 'Explore high-performance digital experiences and web solutions.',
+    title: TITLE,
+    description: DESCRIPTION,
     siteName: 'Rondether Gonzales Portfolio',
     images: [
       {
@@ -49,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rondether Gonzales | Junior Frontend Developer',
-    description: 'Building the future of the web with React and Next.js.',
+    title: TITLE,
+    description: DESCRIPTION,
     images: ['/og-image.jpg'],
   },
   robots: {
@@ -71,7 +76,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${kanit.variable} ${mono.variable}`}>
+    // The script sets data-theme on <html> before React loads, hence suppressHydrationWarning.
+    <html lang="en" className={`${kanit.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className={`${kanit.className} antialiased`}>{children}</body>
     </html>
   )

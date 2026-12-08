@@ -5,7 +5,7 @@ import { siteConfig } from '../config/site';
 export default function Footer({ topHref = '#overview' }: { topHref?: string }) {
   const className = 'transition-colors duration-200 hover:text-mist';
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-mist/10 py-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">
+    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
       <p>
         © {new Date().getFullYear()} {siteConfig.name}
       </p>

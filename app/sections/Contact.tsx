@@ -27,7 +27,7 @@ const DETAILS = [
 ];
 
 const INPUT =
-  'w-full border bg-transparent px-4 py-3.5 text-base text-mist placeholder:text-mist/35 transition-colors duration-200 focus:border-mist focus:outline-none';
+  'w-full border bg-transparent px-4 py-3.5 text-base text-mist placeholder:text-ghost transition-colors duration-200 focus:border-mist focus:outline-none';
 
 export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
@@ -92,16 +92,16 @@ export default function Contact() {
       <div className="mt-10 grid gap-x-16 gap-y-12 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <Reveal className="ed-name-box min-w-0">
           <h3 className="font-semibold leading-[0.95] tracking-[-0.04em] text-mist" style={{ fontSize: 'clamp(2.5rem, 15cqw, 5.5rem)' }}>
-            Let’s build <span className="text-mist/30">something.</span>
+            Let’s build <span className="text-ghost">something.</span>
           </h3>
-          <p className="mt-6 max-w-[30rem] text-base font-light leading-relaxed text-mist/70 sm:text-lg">
+          <p className="mt-6 max-w-[30rem] text-base font-light leading-relaxed text-soft sm:text-lg">
             Have a project in mind, or a role you think I would fit? Send a message and I will reply as soon as I can.
           </p>
 
-          <dl className="mt-9 border-t border-mist/10">
+          <dl className="mt-9 border-t border-line">
             {DETAILS.map((detail) => (
-              <div key={detail.label} className="grid items-baseline gap-1 border-b border-mist/10 py-3.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist/50">{detail.label}</dt>
+              <div key={detail.label} className="grid items-baseline gap-1 border-b border-line py-3.5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">{detail.label}</dt>
                 <dd className="min-w-0 text-[15px] text-mist sm:text-base">
                   {detail.href ? (
                     <a href={detail.href} className="break-words underline-offset-4 transition-colors duration-200 hover:underline">
@@ -119,7 +119,7 @@ export default function Contact() {
             href={RESUME_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-8 inline-flex h-12 items-center gap-3 border border-mist/25 px-6 text-[15px] font-medium tracking-tight text-mist transition-colors duration-200 hover:border-mist/70"
+            className="group mt-8 inline-flex h-12 items-center gap-3 border border-edge px-6 text-[15px] font-medium tracking-tight text-mist ed-press hover:border-mist"
           >
             Resume
             <ArrowUpRight
@@ -139,11 +139,11 @@ export default function Contact() {
                 required: true,
                 'aria-invalid': error ? true : undefined,
                 'aria-describedby': error ? `contact-${field.name}-error` : undefined,
-                className: `${INPUT} ${error ? 'border-[#FF8A8A]' : 'border-mist/20'}`,
+                className: `${INPUT} ${error ? 'border-bad' : 'border-ghost'}`,
               };
               return (
                 <div key={field.name} className="flex flex-col gap-2">
-                  <label htmlFor={shared.id} className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist/60">
+                  <label htmlFor={shared.id} className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
                     {field.label}
                   </label>
                   {field.type === 'textarea' ? (
@@ -152,7 +152,7 @@ export default function Contact() {
                     <input {...shared} type={field.type} autoComplete={field.autoComplete} />
                   )}
                   {error ? (
-                    <p id={`contact-${field.name}-error`} className="text-sm text-[#FF8A8A]">
+                    <p id={`contact-${field.name}-error`} className="text-sm text-bad">
                       {error}
                     </p>
                   ) : null}
@@ -164,7 +164,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={sending}
-                className="group inline-flex h-12 items-center gap-3 bg-mist px-6 text-[15px] font-medium tracking-tight text-ink transition-colors duration-200 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="group inline-flex h-12 items-center gap-3 bg-mist px-6 text-[15px] font-medium tracking-tight text-ink ed-press hover:bg-hi disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {sending ? 'Sending…' : 'Send message'}
                 <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -172,7 +172,7 @@ export default function Contact() {
               <p
                 role="status"
                 aria-live="polite"
-                className={`min-h-6 text-sm ${status.kind === 'error' ? 'text-[#FF8A8A]' : 'text-[#9BE7B4]'}`}
+                className={`min-h-6 text-sm ${status.kind === 'error' ? 'text-bad' : 'text-good'}`}
               >
                 {status.kind === 'success' || status.kind === 'error' ? status.message : ''}
               </p>

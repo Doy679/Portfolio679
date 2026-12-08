@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeIndex, cebuTime, tilt } from './shell-math';
+import { activeIndex, cebuTime, scrollProgress, tilt } from './shell-math';
 
 describe('activeIndex', () => {
   // tops are each section's distance from the top of the viewport
@@ -45,5 +45,24 @@ describe('cebuTime', () => {
   it('shows Philippine time (UTC+8) as HH:MM whatever the viewer zone', () => {
     expect(cebuTime(new Date('2026-12-08T05:07:00Z'))).toBe('13:07');
     expect(cebuTime(new Date('2026-12-08T16:30:00Z'))).toBe('00:30');
+  });
+});
+
+describe('scrollProgress', () => {
+  it('runs from 0 at the top to 1 at the bottom', () => {
+    expect(scrollProgress(0, 3000, 1000)).toBe(0);
+    expect(scrollProgress(1000, 3000, 1000)).toBe(0.5);
+    expect(scrollProgress(2000, 3000, 1000)).toBe(1);
+  });
+
+  it('stays within 0 and 1 during overscroll', () => {
+    expect(scrollProgress(-80, 3000, 1000)).toBe(0);
+    expect(scrollProgress(2100, 3000, 1000)).toBe(1);
+  });
+
+  it('is 0 when the page does not scroll or the numbers are unusable', () => {
+    expect(scrollProgress(0, 800, 1000)).toBe(0);
+    expect(scrollProgress(0, 1000, 1000)).toBe(0);
+    expect(scrollProgress(Number.NaN, 3000, 1000)).toBe(0);
   });
 });

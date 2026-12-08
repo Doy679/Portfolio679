@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <SiteNav />
-      <main className="bg-ink lg:pl-[17rem]" style={{ overflowX: 'clip' }}>
+      <main id="content" className="bg-ink lg:pl-[17rem]" style={{ overflowX: 'clip' }}>
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
           <Overview />
           <Projects />

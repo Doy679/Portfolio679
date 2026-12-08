@@ -58,7 +58,7 @@ export default function PortraitFrame() {
         <span className="ed-mark bottom-0 right-0" style={{ '--sides': '0 1px 1px 0' } as CSSProperties} />
       </div>
 
-      <div className="border border-mist/15">
+      <div className="border border-line">
         <div className="ed-frame relative aspect-[4/5]">
           {/* A little larger than the frame, so the mouse parallax never shows an edge. */}
           <div className="ed-photo absolute bottom-0 left-1/2 aspect-[0.8427] h-[106%]">
@@ -72,19 +72,19 @@ export default function PortraitFrame() {
             />
           </div>
           <div aria-hidden="true" className="ed-sweep pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none ed-fade absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink to-transparent" />
         </div>
 
         <div aria-hidden="true" className="ed-hairline h-px" />
-        <p className="flex items-center justify-between gap-3 border-b border-mist/15 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-mist/50 sm:text-[11px]">
+        <p className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-dim sm:text-[11px]">
           <span>Fig. 01 — Portrait</span>
           <span className="truncate">Cebu, PH</span>
         </p>
 
-        <dl className="grid grid-cols-2 divide-x divide-mist/15">
+        <dl className="grid grid-cols-2 divide-x divide-line">
           {PROFILE.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse gap-1.5 px-4 py-4 sm:px-5 sm:py-5">
-              <dt className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-mist/50 sm:text-[11px]">
+              <dt className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-dim sm:text-[11px]">
                 {stat.label}
               </dt>
               <dd className="text-4xl font-semibold leading-none tracking-tight text-mist tabular-nums sm:text-5xl">
