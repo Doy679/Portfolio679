@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { CASE_STUDIES, getCaseStudy, nextCaseStudy } from '../../data/case-studies';
-import { FEATURED } from '../../data/content';
+import { caseStudyShots } from '../../data/content';
 import Footer from '../../sections/Footer';
 import SiteNav from '../../shell/SiteNav';
 
@@ -59,9 +59,7 @@ export default async function CaseStudyPage({ params }: Params) {
   const { project } = study;
   const next = nextCaseStudy(slug);
   const position = CASE_STUDIES.findIndex((item) => item.slug === slug) + 1;
-  // Featured projects have three prepared views; the rest have their one screenshot.
-  const shots = FEATURED.find((card) => card.name === project.title)?.images;
-  const main = shots ? shots[2] : { src: project.image, position: 'center top' };
+  const { main, more } = caseStudyShots(project.title);
 
   // The blocks are numbered in the order they appear, whichever of them a project has.
   const blocks: { heading: string; body: ReactNode }[] = [];
@@ -158,9 +156,9 @@ export default async function CaseStudyPage({ params }: Params) {
             </figcaption>
           </figure>
 
-          {shots ? (
+          {more.length ? (
             <div className="grid grid-cols-2 gap-px border-x border-b border-line bg-line">
-              {shots.slice(0, 2).map((shot, index) => (
+              {more.map((shot, index) => (
                 <figure key={`${shot.src}-${index}`} className="bg-ink">
                   <div className="relative aspect-[16/10] overflow-hidden bg-mist/5">
                     <Image
@@ -169,7 +167,7 @@ export default async function CaseStudyPage({ params }: Params) {
                       fill
                       sizes="(min-width: 1024px) 35vw, 47vw"
                       className="object-cover"
-                      style={{ objectPosition: shot.position }}
+                      style={{ objectPosition: shot.position ?? 'center top' }}
                     />
                   </div>
                   <figcaption className={`px-4 py-2.5 ${LABEL} text-dim`}>Fig. {String(index + 2).padStart(2, '0')}</figcaption>

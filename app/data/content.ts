@@ -82,6 +82,46 @@ const FEATURED_SHOTS: Record<string, [Shot, Shot, Shot]> = {
   ],
 };
 
+// Views for the case-study pages, main view first, then a pair or none. Every
+// main view is a 1440x900 capture, the shape of the frame on that page, so the
+// screenshot is neither cut off at the sides nor stretched. A featured project
+// without an entry here uses its three views from the home page.
+const CASE_SHOTS: Record<string, Shot[]> = {
+  'AiCon Clothing': [
+    { src: '/projects/aicon-1.jpg' },
+    { src: '/projects/aicon-2.jpg', position: 'center' },
+    { src: '/projects/aicon-3.jpg', position: 'center' },
+  ],
+  'Vicoy Photography': [
+    { src: '/projects/vicoy-1.jpg' },
+    { src: '/projects/vicoy-2.jpg' },
+    { src: '/projects/vicoy-3.jpg' },
+  ],
+  'Federation Cooperatives': [
+    { src: '/projects/fonus-1.jpg' },
+    { src: '/projects/fonus-2.jpg' },
+    { src: '/projects/fonus-3.jpg' },
+  ],
+  // The two apps below sit behind a login, so the sign-in screen is the only public view.
+  'Grading System for SHS': [{ src: '/projects/grading-1.jpg' }],
+  'Codigo Clothing Apparel': [
+    { src: '/projects/codigo-1.jpg' },
+    { src: '/projects/codigo-2.jpg' },
+    { src: '/projects/codigo-3.jpg' },
+  ],
+  'Ridge Theory CRM': [{ src: '/projects/crm-1.jpg' }],
+};
+
+/** The views a project's case-study page shows: one main view and a pair of further ones, or none. */
+export function caseStudyShots(title: string): { main: Shot; more: Shot[] } {
+  const own = CASE_SHOTS[title];
+  if (own) return { main: own[0], more: own.length >= 3 ? own.slice(1, 3) : [] };
+  const featured = FEATURED_SHOTS[title];
+  if (featured) return { main: featured[2], more: [featured[0], featured[1]] };
+  const project = projects.find((item) => item.title === title);
+  return { main: { src: project?.image ?? '', position: 'center top' }, more: [] };
+}
+
 export const FEATURED: FeaturedProject[] = FEATURED_TITLES.map((title, index) => {
   const project = projects.find((item) => item.title === title);
   const images = FEATURED_SHOTS[title];
