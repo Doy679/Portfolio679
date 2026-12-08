@@ -7,38 +7,32 @@ export const SERVICES = [
   {
     number: '01',
     name: 'Frontend Development',
-    description:
-      'Fast, accessible interfaces built with React, Next.js, and TypeScript, structured so they stay easy to extend as the product grows.',
+    points: ['React, Next.js & TypeScript builds', 'Fast, accessible interfaces', 'Code structured to grow with you'],
   },
   {
     number: '02',
     name: 'Responsive Web Design',
-    description:
-      'Layouts that hold together from small phones to ultra-wide monitors, with careful attention to spacing, typography, and touch.',
+    points: ['Small phones to ultra-wide monitors', 'Careful spacing & typography', 'Touch-friendly controls'],
   },
   {
     number: '03',
     name: 'UI/UX Design',
-    description:
-      'Clear user flows and polished visual systems that turn a rough idea into an interface people understand at first glance.',
+    points: ['Clear user flows', 'Polished visual systems', 'Rough ideas into usable interfaces'],
   },
   {
     number: '04',
     name: 'Web Animation',
-    description:
-      'Scroll-driven motion and micro-interactions that give a site energy and personality without slowing it down.',
+    points: ['Scroll-driven motion', 'Micro-interactions with personality', 'Smooth, without slowing the site'],
   },
   {
     number: '05',
     name: 'Full-Stack Web Apps',
-    description:
-      'Complete products with authentication, databases, and dashboards, from booking systems to storefronts and internal tools.',
+    points: ['Authentication, databases & dashboards', 'Booking systems & storefronts', 'Internal tools for teams'],
   },
   {
     number: '06',
     name: 'Hosting & Site Maintenance',
-    description:
-      'cPanel and DNS setup, SSL, email troubleshooting, backups, and ongoing WordPress upkeep, so a site stays online and current after launch.',
+    points: ['cPanel, DNS & SSL setup', 'Email troubleshooting & backups', 'Ongoing WordPress upkeep'],
   },
 ];
 

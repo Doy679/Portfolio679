@@ -39,6 +39,18 @@ describe('services', () => {
     expect(SERVICES.map((s) => s.number)).toEqual(SERVICES.map((_, i) => String(i + 1).padStart(2, '0')));
     expect(SERVICES.some((s) => /hosting/i.test(s.name))).toBe(true);
   });
+
+  it('each list three short scope points that fit one line of a card', () => {
+    for (const service of SERVICES) {
+      expect(service.points).toHaveLength(3);
+      expect(new Set(service.points).size).toBe(3);
+      for (const point of service.points) {
+        expect(point.trim()).toBe(point);
+        expect(point.length).toBeGreaterThan(8);
+        expect(point.length).toBeLessThanOrEqual(40);
+      }
+    }
+  });
 });
 
 describe('project cards', () => {
